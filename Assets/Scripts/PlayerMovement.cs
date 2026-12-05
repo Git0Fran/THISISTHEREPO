@@ -1,5 +1,13 @@
+using DG.Tweening;
+using System.Collections;
+using System.Collections.Generic;
+using System.Drawing;
+using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
+using static UnityEditor.PlayerSettings;
 
 public class PlayerMovement_S : MonoBehaviour
 {
@@ -10,25 +18,59 @@ public class PlayerMovement_S : MonoBehaviour
     [SerializeField] private float dashSpeed = 15f;
     [SerializeField] private float dashDuration = 0.15f;
     [SerializeField] private float dashCooldown = 0.5f;
+    [SerializeField] private SpriteRenderer spriteRenderer;
+
+    [Header("Player Health")]
+    [SerializeField] private float maxHealth = 100.0f;
+    [SerializeField] private float currentHealth = 100.0f;
+    [SerializeField] private Slider healthSlider;
+    [SerializeField] private TMP_Text healthDisplay;
+
 
     private Rigidbody2D rb;
     private Vector2 moveInput;
     private Vector2 lastDirection = Vector2.down;
 
-    private bool isDashing;
+    private bool isDashing = false;
     private Vector2 dashDirection;
     private float dashEndTime;
     private float nextDashTime;
+    private bool waitFinished = false;
+    private bool isTakingDamage = false;
+    private bool isStunned = false;
+
+    public bool IsTakingDamage { get { return isTakingDamage; } }
+    public bool IsStunned { get { return isStunned; } }
+
+    private float takeDamageEffectTimer = 2.0f;
+    private bool canMove = true;
+
+    private bool cooldown = false;
+
+    [SerializeField] Camera playerCamera;
+    [SerializeField] UnityEngine.UI.Image takeDamageScreen;
 
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
+        healthSlider.value = maxHealth;
+        healthSlider.minValue = 0;
+        healthSlider.maxValue = maxHealth;
+    }
 
+    void Update()
+    {
+        if (isStunned)
+        {
+            StunnedSpriteAnim();
+        }
+        healthSlider.value = currentHealth;
+        healthDisplay.text = $"{currentHealth}/{maxHealth}";
     }
 
     void FixedUpdate()
     {
-        if (isDashing)
+        if (isDashing && !isStunned)
         {
             if (Time.time >= dashEndTime)
             {
@@ -41,7 +83,92 @@ public class PlayerMovement_S : MonoBehaviour
             }
         }
 
+        if (!canMove)
+        {
+            rb.linearVelocity = Vector2.zero;
+            return;
+        }
+
         rb.linearVelocity = moveInput * moveSpeed;
+    }
+
+    public IEnumerator TakeDamage(float damage, float duration)
+    {
+        if (cooldown) { yield break; }
+        if (currentHealth <= damage) { currentHealth = 0; PlayerDied(); }
+        else { currentHealth -= damage; }
+        UnityEngine.Color orgScreenColor = takeDamageScreen.color;
+        Vector3 orgPosCam = playerCamera.transform.position;
+        cooldown = true;
+        isTakingDamage = true;
+        DamagedSpriteAnim();
+        System.Action<UnityEngine.Color> turnOffScreen = (pos) =>
+        {
+            takeDamageScreen.color = orgScreenColor;
+        };
+        playerCamera.transform.DOShakePosition(0.05f, new Vector3(1.0f, 0f, 0f), 1);
+        StartCoroutine(Wait<UnityEngine.Color>(0.2f, turnOffScreen, orgScreenColor));
+        yield return new WaitForSeconds(duration);
+        isTakingDamage = false;
+        playerCamera.transform.position = orgPosCam;
+    }
+
+    public void PlayerDied()
+    {
+
+    }
+
+    public void Stunned(float damage, float duration)
+    {
+        if (cooldown) { return; }
+        if (currentHealth <= damage) { currentHealth = 0; PlayerDied(); }
+        else { currentHealth -= damage; }
+        canMove = false;
+        cooldown = true;
+        UnityEngine.Color orgColor = new UnityEngine.Color(1f, 1f, 1f, 1f);
+        isStunned = true;
+        bool canTakeDamage = true;
+        System.Action coolDownAction = () =>
+        {
+            cooldown = false;
+        };
+        System.Action<UnityEngine.Color> enableMovement = (UnityEngine.Color color) =>
+        {
+            canMove = true;
+            isStunned = false;
+            spriteRenderer.color = color;
+            StartCoroutine(Wait(1, coolDownAction));
+        };
+        StartCoroutine(Wait<UnityEngine.Color>(1.0f, enableMovement, orgColor));
+    }
+
+    public IEnumerator Wait<T>(float duration, System.Action<T> action, T value)
+    {
+        yield return new WaitForSeconds(duration);
+        action(value);
+    }
+
+    public IEnumerator Wait(float duration, System.Action action)
+    {
+        yield return new WaitForSeconds(duration);
+        action();
+    }
+
+    public void DamagedSpriteAnim()
+    {
+        UnityEngine.Color color = new UnityEngine.Color(1f, 0f, 0f, 0f);
+
+        color.a = Mathf.PingPong(Time.time * 5f, 0.6f);
+
+        takeDamageScreen.color = color;
+    }
+    public void StunnedSpriteAnim()
+    {
+        UnityEngine.Color color = spriteRenderer.color;
+
+        color.a = Mathf.PingPong(Time.time * 10f, 1f);
+
+        spriteRenderer.color = color;
     }
 
     public void Move(InputAction.CallbackContext context)
