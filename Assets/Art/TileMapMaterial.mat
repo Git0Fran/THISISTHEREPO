@@ -1,0 +1,97 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: TileMapMaterial
+  m_Shader: {fileID: 4800000, guid: fa5f436d1692e9641b25529b97332c8f, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _AlphaTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MainTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MapTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MaskTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _NormalMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Blade: -0.12
+    - _BladeLength: 0.93
+    - _BottomWobble: 0.2
+    - _DepthScale: 0.937
+    - _EdgeLine: 0.448
+    - _EnableExternalAlpha: 0
+    - _FoamDensity: 0.6
+    - _FoamReach: 0.03
+    - _FoamSpeed: 1.2
+    - _GrassShadow: 0.3
+    - _MiniWaveReach: 4.62
+    - _MiniWaveSpeed: 0.35
+    - _MiniWaveStrength: 0.398
+    - _PPU: 32
+    - _RippleOpen: 0.175
+    - _RippleShore: 0.525
+    - _RippleSize: 0.3
+    - _RippleSpeed: 1
+    - _RippleSpread: 3.34
+    - _RippleTrail: 2.42
+    - _ShadowSize: 1.12
+    - _ShadowSpike: 2.03
+    - _ShallowWidth: 0.5
+    - _TipChance: 0.407
+    - _WaveReach: 0.3
+    - _WaveSpeed: 0.5
+    - _Wobble: 0.1
+    - _ZWrite: 0
+    m_Colors:
+    - _C0: {r: 0.06427197, g: 0.48591834, b: 0.6679245, a: 1}
+    - _C1: {r: 1, g: 0.9449751, b: 0.7905661, a: 1}
+    - _C2: {r: 0.45, g: 0.29999998, b: 0.17999998, a: 1}
+    - _C3: {r: 0.19999996, g: 0.5, b: 0.19999996, a: 1}
+    - _C4: {r: 0.9547169, g: 0.9547169, b: 0.9547169, a: 1}
+    - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _EdgeColor: {r: 0.6867853, g: 0.8528287, b: 0.89433956, a: 1}
+    - _FoamColor: {r: 0.21483088, g: 0.55158603, b: 0.79622644, a: 1}
+    - _GrassDark: {r: 0.11999995, g: 0.33999997, b: 0.15999997, a: 1}
+    - _GrassLight: {r: 0.37999994, g: 0.68, b: 0.27999997, a: 1}
+    - _MapSize: {r: 32, g: 32, b: 0, a: 0}
+    - _RendererColor: {r: 1, g: 1, b: 1, a: 1}
+    - _RippleColor: {r: 1, g: 1, b: 1, a: 1}
+    - _ShallowColor: {r: 0.16999996, g: 0.41999996, b: 0.58, a: 1}
+    - _W0: {r: 0.089134924, g: 0.39177483, b: 0.4415095, a: 1}
+    - _W1: {r: 0.099800624, g: 0.41850838, b: 0.4943396, a: 1}
+    - _W2: {r: 0.16885005, g: 0.52203953, b: 0.5773585, a: 1}
+    - _W3: {r: 0.1607843, g: 0.49484706, b: 0.58431375, a: 1}
+    - _W4: {r: 0.40342468, g: 0.63760793, b: 0.7056604, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
