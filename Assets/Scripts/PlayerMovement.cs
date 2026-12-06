@@ -243,11 +243,10 @@ public class PlayerMovement_S : MonoBehaviour
         {
             // set can fire to false and wait the attack timer
             canFire = !canFire;
-            attackTimer = .7f;
+            attackTimer = .5f;
             // play animation here
             GameObject cloneSlash = Instantiate(slashWave, transform.position, Quaternion.identity);
             cloneSlash.SetActive(true);
-            Debug.Log("set active (true)");
             Rigidbody2D rbSlash = cloneSlash.GetComponent<Rigidbody2D>();
             rbSlash.linearVelocity = lastDirection * 10f;
         }

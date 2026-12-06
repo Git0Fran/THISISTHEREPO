@@ -226,26 +226,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player_Prefab
       objectReference: {fileID: 0}
-    - target: {fileID: 7961632139488861615, guid: 19c0a10d720d2654297574c1d85be84f, type: 3}
-      propertyPath: m_ActionEvents.Array.data[2].m_PersistentCalls.m_Calls.Array.data[0].m_Mode
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7961632139488861615, guid: 19c0a10d720d2654297574c1d85be84f, type: 3}
-      propertyPath: m_ActionEvents.Array.data[2].m_PersistentCalls.m_Calls.Array.data[0].m_Target
-      value: 
-      objectReference: {fileID: 1458824588}
-    - target: {fileID: 7961632139488861615, guid: 19c0a10d720d2654297574c1d85be84f, type: 3}
-      propertyPath: m_ActionEvents.Array.data[2].m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: Fire
-      objectReference: {fileID: 0}
-    - target: {fileID: 7961632139488861615, guid: 19c0a10d720d2654297574c1d85be84f, type: 3}
-      propertyPath: m_ActionEvents.Array.data[2].m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: PlayerMovement_S, Assembly-CSharp
-      objectReference: {fileID: 0}
-    - target: {fileID: 7961632139488861615, guid: 19c0a10d720d2654297574c1d85be84f, type: 3}
-      propertyPath: m_ActionEvents.Array.data[2].m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
-      value: UnityEngine.Object, UnityEngine
-      objectReference: {fileID: 0}
     - target: {fileID: 8919493264616443743, guid: 19c0a10d720d2654297574c1d85be84f, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.14
@@ -296,17 +276,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 7867344532025404628, guid: 19c0a10d720d2654297574c1d85be84f, type: 3}
   m_PrefabInstance: {fileID: 1393954772}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1458824588 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 3496029432754117478, guid: 19c0a10d720d2654297574c1d85be84f, type: 3}
-  m_PrefabInstance: {fileID: 1393954772}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1458824586}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 325b3472966f3a249a68878182c28527, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement_S
 --- !u!1 &1940965595
 GameObject:
   m_ObjectHideFlags: 0
@@ -497,43 +466,15 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7407337565663755347, guid: ff95131c1b9713d48a6bb9a92a5f0c1b, type: 3}
-      propertyPath: _health
-      value: 1000
-      objectReference: {fileID: 0}
-    - target: {fileID: 7407337565663755347, guid: ff95131c1b9713d48a6bb9a92a5f0c1b, type: 3}
-      propertyPath: _maxHealth
-      value: 1000
-      objectReference: {fileID: 0}
-    - target: {fileID: 7407337565663755347, guid: ff95131c1b9713d48a6bb9a92a5f0c1b, type: 3}
       propertyPath: _playerAttacking
       value: 
       objectReference: {fileID: 1458824586}
-    - target: {fileID: 7407337565663755347, guid: ff95131c1b9713d48a6bb9a92a5f0c1b, type: 3}
-      propertyPath: _spriteOrgColor.a
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7407337565663755347, guid: ff95131c1b9713d48a6bb9a92a5f0c1b, type: 3}
-      propertyPath: _spriteOrgColor.b
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7407337565663755347, guid: ff95131c1b9713d48a6bb9a92a5f0c1b, type: 3}
-      propertyPath: _spriteOrgColor.g
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7407337565663755347, guid: ff95131c1b9713d48a6bb9a92a5f0c1b, type: 3}
-      propertyPath: _spriteOrgColor.r
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 8299041474992352022, guid: ff95131c1b9713d48a6bb9a92a5f0c1b, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8299041474992352022, guid: ff95131c1b9713d48a6bb9a92a5f0c1b, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8610245166359993729, guid: ff95131c1b9713d48a6bb9a92a5f0c1b, type: 3}
-      propertyPath: m_IsTrigger
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []

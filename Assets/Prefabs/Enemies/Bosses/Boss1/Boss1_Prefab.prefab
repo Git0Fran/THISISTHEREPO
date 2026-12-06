@@ -333,8 +333,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a25ca1a55745d3c4b8f7750e10ebc935, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossHandler
-  _health: 100
-  _maxHealth: 100
+  _health: 1000
+  _maxHealth: 1000
   _playerAttacking: {fileID: 0}
   _healthSlider: {fileID: 7374526962434145873}
   _healthDisplay: {fileID: 9116860457940460916}
@@ -343,7 +343,7 @@ MonoBehaviour:
   _spriteWhileJumping: {fileID: -5177388603050735206, guid: 8884154dfe85442a3a3578be807dbcdf, type: 3}
   _originalSprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
   _spriteRenderer: {fileID: 888885225764672664}
-  _spriteOrgColor: {r: 0, g: 0, b: 0, a: 0}
+  _spriteOrgColor: {r: 1, g: 1, b: 1, a: 1}
   _followPlayerSpeed: 3
   _wave: {fileID: 7252169067979355304}
   _waveRadius: {fileID: 1661327406212437168}

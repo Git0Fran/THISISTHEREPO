@@ -489,7 +489,7 @@ GameObject:
   - component: {fileID: 1133839342360059877}
   - component: {fileID: 4667781437886779970}
   - component: {fileID: 4686455212412680431}
-  m_Layer: 3
+  m_Layer: 7
   m_Name: AttackHitBox
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -518,7 +518,7 @@ BoxCollider2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2849797562989247159}
-  m_Enabled: 0
+  m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
   m_Material: {fileID: 0}
