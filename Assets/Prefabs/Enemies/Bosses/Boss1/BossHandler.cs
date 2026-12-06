@@ -12,21 +12,15 @@ using UnityEngine.UI;
 using static UnityEditor.Experimental.GraphView.GraphView;
 using static UnityEngine.GraphicsBuffer;
 
-public class BossHandler : MonoBehaviour
+public class BossHandler : EnemyController
 {
     [SerializeField] private CircleCollider2D _collider;
-    [SerializeField] private GameObject _playerAttacking;
-    private PlayerMovement_S _playerM;
     private float _timer;
     private bool _timerFinished = false;
     private AttackState _currentAttackState;
+    private BossPhase _currentBossPhase;
 
-    [Header("Health")]
-    [SerializeField] private float _bossHP;
-    [SerializeField] private float _bossMaxHP;
-    [SerializeField] private Slider _healthSlider;
-    [SerializeField] private TMP_Text _healthDisplay;
-    [SerializeField] private Canvas _healthCanvas;
+    private int _bossAttackCount = 0;
 
     [Header("Jump Attack")]
     [SerializeField] private Sprite _spriteWhileJumping;
@@ -56,59 +50,83 @@ public class BossHandler : MonoBehaviour
 
     enum AttackState
     {
-        Nothing,
-        Jump,
-        Throw,
-        Charge,
-        CloseRange,
-        Dash,
+        Nothing = 0,
+        Jump = 4,
+        Throw = 2,
+        // temp remove wave attack
+        Wave = 5,
+        CloseRange = 1,
+        Dash = 3,
     }
+
+    private Dictionary<AttackState, Action> AttackStateStartFunc;
 
     enum BossPhase
     {
-        MaxHP = 100,
-        HalfHP = 50,
-        LastFight = 20,
+        MaxHP = 1000,
+        HalfHP = 500,
+        LastFight = 200,
     }
 
     public void SetHealth(float value)
     {
-        _bossHP -= value;
+        _health -= value;
     }
 
     public void Awake()
     {
+        base.Awake();
         //Start up
-        _healthSlider.value = _bossMaxHP;
+        _healthSlider.value = _maxHealth;
         _playerM = _playerAttacking.GetComponent<PlayerMovement_S>();
 
-        // test Jump Attack
-        //_currentAttackState = AttackState.JumpAttack;
-        //_spriteRenderer.sprite = _spriteWhileJumping;
-        //_spriteRenderer.color = new Color(_spriteRenderer.color.r, _spriteRenderer.color.g, _spriteRenderer.color.b, 0.0f);
-        //_healthCanvas.enabled = false;
-        //_collider.enabled = false;
-        //_timer = 5.0f;
-
-        // test Charge Attack
-        //_currentAttackState = AttackState.ChargeAttack;
-        //_timer = 1.0f;
-        //_wave.SetActive(true);
-
-        // test Throw Attack
-        //_currentAttackState = AttackState.Throw;
-        //_timer = 1.0f;
-
-        // test Close Range Attack
-        //_currentAttackState = AttackState.CloseRange;
-        //_timer = 1.0f;
-
-        // test Dash Attack
-        //_currentAttackState = AttackState.Dash;
-        //_timer = 2.0f;
+        AttackStateStartFunc = new Dictionary<AttackState, Action>{
+    { AttackState.Jump, () =>
+        {
+            _currentAttackState = AttackState.Jump;
+            _spriteRenderer.sprite = _spriteWhileJumping;
+            _spriteRenderer.color = new Color(_spriteRenderer.color.r, _spriteRenderer.color.g, _spriteRenderer.color.b, 0.0f);
+            _healthCanvas.enabled = false;
+            _collider.enabled = false;
+            _collider.isTrigger = true;
+            _timer = 5.0f;
+        }
+    },
+    { AttackState.Throw, () =>
+        {
+            _currentAttackState = AttackState.Throw;
+            _timer = 1.0f;
+        }
+    },
+    { AttackState.Wave, () =>
+        {
+            _currentAttackState = AttackState.Wave;
+            _timer = 1.0f;
+            _wave.SetActive(true);
+        }
+    },
+    { AttackState.CloseRange, () =>
+        {
+            _currentAttackState = AttackState.CloseRange;
+            _timer = 1.0f;
+        }
+    },
+    { AttackState.Dash, () =>
+        {
+            _currentAttackState = AttackState.Dash;
+            _timer = 2.0f;
+            _collider.isTrigger = true;
+        }
+    },
+    { AttackState.Nothing, () =>
+        {
+        }
+    }
+};
 
         // main awake
         _currentAttackState = AttackState.Nothing;
+        _currentBossPhase = BossPhase.MaxHP;
         FindNewAttackState();
         _timer = 2.0f;
     }
@@ -121,35 +139,40 @@ public class BossHandler : MonoBehaviour
         }
     }
 
-    public void Update()
+    protected void Update()
     {
+        base.Update();
+
         DisableAll();
-        if (_bossHP <= 0)
-        {
-            Debug.Log("PlayerDeathAnimation()");
-        }
         float radius = _wave.transform.localScale.x * 0.5f;
         float distSq = Vector3.SqrMagnitude(_wave.transform.position - _playerAttacking.transform.position);
+
+        if (_health <= (float)BossPhase.HalfHP)
+        {
+            _currentBossPhase = BossPhase.HalfHP;
+        }
+        if (_health <= (float)BossPhase.LastFight)
+        {
+            _currentBossPhase = BossPhase.LastFight;
+        }
 
         switch (_currentAttackState)
         {
             case AttackState.Jump:
                 Jump();
                 break;
-            case AttackState.Charge:
-                ChargeAttack();
+            case AttackState.Wave:
+                WaveAttack();
 
                 if (distSq < radius * radius)
                 {
-                    Debug.Log("Player taking poison damage");
-                    _playerM.Stunned(15, 2);
+                    StartCoroutine(_playerM.TakeDamage(15));
                 }
                 break;
             case AttackState.CloseRange:
                 CloseRange();
                 if (distSq < radius * radius)
                 {
-                    Debug.Log("Player taking poison damage");
                     _playerM.Stunned(15, 2);
                 }
                 break;
@@ -199,23 +222,37 @@ public class BossHandler : MonoBehaviour
                 }
 
         }
-        _healthSlider.value = _bossHP;
-        _healthDisplay.text = $"{_bossHP}/{_bossMaxHP}";
     }
 
     private void FindNewAttackState()
     {
         if (_timer <= 0.0f)
         {
-            Debug.Log("inside range");
-            if (Vector3.SqrMagnitude(transform.position - _closeAttackRadius.position) < 0.5f)
+            if (_currentBossPhase == BossPhase.HalfHP && _bossAttackCount <= 2)
+            {
+                _currentAttackState = AttackState.Wave;
+                _bossAttackCount++;
+                return;
+            }
+            else if (_currentBossPhase == BossPhase.LastFight && _bossAttackCount <= 4)
+            {
+                _currentAttackState = AttackState.Dash;
+                _bossAttackCount++;
+                return;
+            }
+            if (Vector3.SqrMagnitude(_playerAttacking.transform.position - transform.position) < 30.0f)
             {
                 _currentAttackState = AttackState.CloseRange;
                 _timer = 1.0f;
             }
             else
             {
-                //int randAtkState = UnityEngine.Random.Range(0, Enum.GetNames(typeof(AttackState)).Length);
+                int randAtkState = UnityEngine.Random.Range(2, Enum.GetNames(typeof(AttackState)).Length);
+                if (System.Enum.IsDefined(typeof(AttackState), randAtkState))
+                {
+                    _currentAttackState = (AttackState)randAtkState;
+                    AttackStateStartFunc[(AttackState)randAtkState]();
+                }
             }
         }
         else
@@ -240,19 +277,22 @@ public class BossHandler : MonoBehaviour
                     _collider.enabled = true;
                     _currentAttackState = AttackState.Nothing;
                     _timerFinished = false;
+                    _timer = 2.0f;
+                    _collider.isTrigger = false;
                     break;
                 }
-            case AttackState.Charge:
+            case AttackState.Wave:
                 {
                     _currentAttackState = AttackState.Nothing;
                     _timerFinished = false;
                     _attackCount = 0;
+                    _timer = 2.0f;
                     break;
                 }
             case AttackState.CloseRange:
                 {
                     _wave.transform.localScale = _spriteRenderer.transform.parent.localScale;
-                    _bossHP -= 100;
+                    _health -= 100;
                     _currentAttackState = AttackState.Nothing;
                     _timerFinished = false;
                     _attackCount = 0;
@@ -264,12 +304,13 @@ public class BossHandler : MonoBehaviour
                     _currentAttackState = AttackState.Nothing;
                     _timerFinished = false;
                     _attackCount = 0;
-                    _spriteRenderer.color = _spriteOrgColor;
+                    _timer = 2.0f;
+                    _collider.isTrigger = false;
                     break;
                 }
             case AttackState.Throw:
                 {
-                    _currentAttackState = AttackState.Throw;
+                    _currentAttackState = AttackState.Nothing;
                     _timerFinished = false;
                     _attackCount = 0;
                     _points.Clear();
@@ -278,6 +319,7 @@ public class BossHandler : MonoBehaviour
                     {
                         _throwSwords[i].transform.position = transform.position;
                     }
+                    _timer = 2.0f;
                     break;
                 }
         }
@@ -304,8 +346,8 @@ public class BossHandler : MonoBehaviour
         {
             UnityEngine.Color color = new UnityEngine.Color(
                     _spriteRenderer.color.r,
-                    _spriteRenderer.color.g - (Time.deltaTime*0.8f),
-                    _spriteRenderer.color.b - (Time.deltaTime*0.8f),
+                    _spriteRenderer.color.g - (Time.deltaTime * 0.8f),
+                    _spriteRenderer.color.b - (Time.deltaTime * 0.8f),
                     _spriteRenderer.color.a
                   );
             _spriteRenderer.color = color;
@@ -346,10 +388,15 @@ public class BossHandler : MonoBehaviour
         }
     }
 
-    private void ChargeAttack()
+    private void WaveAttack()
     {
         if (_timerFinished) { return; }
-        if (_attackCount >= 3)
+        if (_attackCount >= 5 && _currentBossPhase == BossPhase.HalfHP)
+        {
+            StartCoroutine(Wait(0.1f));
+            _timerFinished = true;
+        }
+        else if (_attackCount >= 3 && _currentBossPhase != BossPhase.HalfHP)
         {
             StartCoroutine(Wait(2.0f));
             _timerFinished = true;
@@ -359,8 +406,8 @@ public class BossHandler : MonoBehaviour
             if (!_isScaling)
             {
                 _isScaling = true;
-                //ChargeAttackDelayed();
-                _wave.transform.DOScale(new Vector3(_waveRadius.transform.localScale.x, _waveRadius.transform.localScale.y, _wave.transform.localScale.z), 0.5f).OnComplete(() =>
+                float speedOfWave = _currentBossPhase == BossPhase.HalfHP ? 0.3f : 0.5f;
+                _wave.transform.DOScale(new Vector3(_waveRadius.transform.localScale.x, _waveRadius.transform.localScale.y, _wave.transform.localScale.z), speedOfWave).OnComplete(() =>
                 {
                     _wave.transform.localScale = _spriteRenderer.transform.parent.localScale;
                     _timer = 1.0f;
@@ -380,10 +427,13 @@ public class BossHandler : MonoBehaviour
         if (_timerFinished) { return; }
         if (_timer <= 0.0f)
         {
-            float lerpTime = 0.25f;
+            float lerpTime = _currentBossPhase == BossPhase.LastFight ? 0.5f : 0.75f;
             _timerFinished = true;
+            _spriteRenderer.color = _spriteOrgColor;
+            _collider.isTrigger = true;
             gameObject.transform.DOMove(new Vector3(_playerAttacking.transform.localPosition.x, _playerAttacking.transform.localPosition.y, _playerAttacking.transform.localPosition.z), lerpTime).OnComplete(() =>
             {
+                _collider.isTrigger = false;
                 StartCoroutine(Wait(lerpTime));
             });
         }
@@ -430,16 +480,18 @@ public class BossHandler : MonoBehaviour
         }
     }
 
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        PlayerMovement_S collisionMovement = collision.GetComponentInParent<PlayerMovement_S>();
+        if (collisionMovement)
+        {
+            StartCoroutine(collisionMovement.TakeDamage(15));
+        }
+    }
+
     IEnumerator Wait(float time)
     {
         yield return new WaitForSeconds(time);
         AttackFinish();
-    }
-
-    IEnumerator ChargeAttackDelayed()
-    {
-        yield return new WaitForSeconds(0.2f);
-        // create a new wave to go with this
-        _wave.transform.DOScale(new Vector3(_waveRadius.transform.localScale.x, _waveRadius.transform.localScale.y, _wave.transform.localScale.z), 1f);
     }
 }

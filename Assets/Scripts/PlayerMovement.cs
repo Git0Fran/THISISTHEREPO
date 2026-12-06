@@ -13,6 +13,7 @@ public class PlayerMovement_S : MonoBehaviour
 {
     [Header("Movement")]
     [SerializeField] private float moveSpeed = 5f;
+    private bool canMove = true;
 
     [Header("Dash")]
     [SerializeField] private float dashSpeed = 15f;
@@ -34,6 +35,7 @@ public class PlayerMovement_S : MonoBehaviour
     private bool isDashing = false;
     private Vector2 dashDirection;
     private float dashEndTime;
+    private float attackTimer;
     private float nextDashTime;
     private bool waitFinished = false;
     private bool isTakingDamage = false;
@@ -42,8 +44,18 @@ public class PlayerMovement_S : MonoBehaviour
     public bool IsTakingDamage { get { return isTakingDamage; } }
     public bool IsStunned { get { return isStunned; } }
 
-    private float takeDamageEffectTimer = 2.0f;
-    private bool canMove = true;
+    [Header("Attack")]
+    private bool canFire = false;
+    private bool inRange = false;
+    private bool parried = false;
+    public bool InRange { set { inRange = value; } }
+    public bool Parried { get { return parried; } }
+    public float atk = 10.0f;
+    [SerializeField] private GameObject slashWave;
+
+    [Header("Enemy Control")]
+    private EnemyController enemy;
+    public EnemyController Enemy { set { enemy = value; } }
 
     private bool cooldown = false;
 
@@ -83,6 +95,18 @@ public class PlayerMovement_S : MonoBehaviour
             }
         }
 
+        //if (canFire && !isStunned)
+        //{
+        //}
+        if (attackTimer > 0)
+        {
+            attackTimer -= Time.deltaTime;
+        }
+        if (!canFire && attackTimer <= 0)
+        {
+            canFire = true;
+        }
+
         if (!canMove)
         {
             rb.linearVelocity = Vector2.zero;
@@ -92,7 +116,7 @@ public class PlayerMovement_S : MonoBehaviour
         rb.linearVelocity = moveInput * moveSpeed;
     }
 
-    public IEnumerator TakeDamage(float damage, float duration)
+    public IEnumerator TakeDamage(float damage)
     {
         if (cooldown) { yield break; }
         if (currentHealth <= damage) { currentHealth = 0; PlayerDied(); }
@@ -108,7 +132,8 @@ public class PlayerMovement_S : MonoBehaviour
         };
         playerCamera.transform.DOShakePosition(0.05f, new Vector3(1.0f, 0f, 0f), 1);
         StartCoroutine(Wait<UnityEngine.Color>(0.2f, turnOffScreen, orgScreenColor));
-        yield return new WaitForSeconds(duration);
+        yield return new WaitForSeconds(1);
+        cooldown = false;
         isTakingDamage = false;
         playerCamera.transform.position = orgPosCam;
     }
@@ -197,5 +222,54 @@ public class PlayerMovement_S : MonoBehaviour
         isDashing = true;
         dashEndTime = Time.time + dashDuration;
         nextDashTime = Time.time + dashCooldown;
+    }
+
+    public void Fire(InputAction.CallbackContext context)
+    {
+        if (canFire)
+        { 
+
+            // set can fire to false and wait the attack timer
+            canFire = !canFire;
+            attackTimer = .5f;
+            // play animation here
+            if (inRange) { enemy.TakeDamage(atk); }
+        }
+    }
+
+    public void Slash(InputAction.CallbackContext context)
+    {
+        if (canFire)
+        {
+            // set can fire to false and wait the attack timer
+            canFire = !canFire;
+            attackTimer = .7f;
+            // play animation here
+            GameObject cloneSlash = Instantiate(slashWave, transform.position, Quaternion.identity);
+            cloneSlash.SetActive(true);
+            Debug.Log("set active (true)");
+            Rigidbody2D rbSlash = cloneSlash.GetComponent<Rigidbody2D>();
+            rbSlash.linearVelocity = lastDirection * 10f;
+        }
+    }
+
+    public void Parry(InputAction.CallbackContext context)
+    {
+        if (canFire)
+        {
+            // set can fire to false and wait the attack timer
+            canFire = !canFire;
+            attackTimer = .7f;
+            Parry(0.2f);
+            // same animation as basic attack
+            // code to see bullets are inside the player.
+        }
+    }
+
+    public IEnumerator Parry(float duration)
+    {
+        parried = true;
+        yield return new WaitForSeconds(duration);
+        parried = false;
     }
 }

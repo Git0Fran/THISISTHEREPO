@@ -290,8 +290,9 @@ GameObject:
   - component: {fileID: 5071861817867511418}
   - component: {fileID: 7407337565663755347}
   - component: {fileID: 8610245166359993729}
-  m_Layer: 0
-  m_Name: BossPrefab
+  - component: {fileID: 6915131454649751136}
+  m_Layer: 6
+  m_Name: Boss1_Prefab
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -332,13 +333,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a25ca1a55745d3c4b8f7750e10ebc935, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossHandler
-  _collider: {fileID: 8610245166359993729}
+  _health: 100
+  _maxHealth: 100
   _playerAttacking: {fileID: 0}
-  _bossHP: 10000
-  _bossMaxHP: 10000
   _healthSlider: {fileID: 7374526962434145873}
   _healthDisplay: {fileID: 9116860457940460916}
   _healthCanvas: {fileID: 5557113581289006535}
+  _collider: {fileID: 8610245166359993729}
   _spriteWhileJumping: {fileID: -5177388603050735206, guid: 8884154dfe85442a3a3578be807dbcdf, type: 3}
   _originalSprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
   _spriteRenderer: {fileID: 888885225764672664}
@@ -389,6 +390,33 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 2.5
+--- !u!50 &6915131454649751136
+Rigidbody2D:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2521514934132777719}
+  m_BodyType: 2
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_GravityScale: 0
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 4
 --- !u!1 &3394150402001622121
 GameObject:
   m_ObjectHideFlags: 0
