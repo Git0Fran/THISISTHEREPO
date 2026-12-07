@@ -59,7 +59,7 @@ Material:
     - _MiniWaveSpeed: 0.35
     - _MiniWaveStrength: 0.398
     - _PPU: 32
-    - _RippleOpen: 0.175
+    - _RippleOpen: 0.29
     - _RippleShore: 0.525
     - _RippleSize: 0.3
     - _RippleSpeed: 1
@@ -71,7 +71,7 @@ Material:
     - _TipChance: 0.407
     - _WaveReach: 0.3
     - _WaveSpeed: 0.5
-    - _Wobble: 0.1
+    - _Wobble: -0.05
     - _ZWrite: 0
     m_Colors:
     - _C0: {r: 0.06427197, g: 0.48591834, b: 0.6679245, a: 1}
