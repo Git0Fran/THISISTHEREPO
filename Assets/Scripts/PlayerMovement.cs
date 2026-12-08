@@ -59,6 +59,8 @@ public class PlayerMovement_S : MonoBehaviour
 
     private bool cooldown = false;
 
+    public bool CoolDown {  get { return cooldown; } }
+
     [SerializeField] Camera playerCamera;
     [SerializeField] UnityEngine.UI.Image takeDamageScreen;
 
@@ -118,21 +120,31 @@ public class PlayerMovement_S : MonoBehaviour
 
     public IEnumerator TakeDamage(float damage)
     {
-        if (cooldown) { yield break; }
         if (currentHealth <= damage) { currentHealth = 0; PlayerDied(); }
         else { currentHealth -= damage; }
         UnityEngine.Color orgScreenColor = takeDamageScreen.color;
         Vector3 orgPosCam = playerCamera.transform.position;
+
+        // disables being damaged
         cooldown = true;
         isTakingDamage = true;
         DamagedSpriteAnim();
+
+        // lambda function to turn off color
         System.Action<UnityEngine.Color> turnOffScreen = (pos) =>
         {
             takeDamageScreen.color = orgScreenColor;
         };
         playerCamera.transform.DOShakePosition(0.05f, new Vector3(1.0f, 0f, 0f), 1);
         StartCoroutine(Wait<UnityEngine.Color>(0.2f, turnOffScreen, orgScreenColor));
+
+        // start the wait
+        Debug.Log("Started the real wait");
         yield return new WaitForSeconds(1);
+        Debug.Log("Ended the real wait");
+
+        // end of function
+        Debug.Log("Can take damage now");
         cooldown = false;
         isTakingDamage = false;
         playerCamera.transform.position = orgPosCam;
@@ -169,8 +181,10 @@ public class PlayerMovement_S : MonoBehaviour
 
     public IEnumerator Wait<T>(float duration, System.Action<T> action, T value)
     {
+        Debug.Log("Started wait");
         yield return new WaitForSeconds(duration);
         action(value);
+        Debug.Log("Ended wait");
     }
 
     public IEnumerator Wait(float duration, System.Action action)

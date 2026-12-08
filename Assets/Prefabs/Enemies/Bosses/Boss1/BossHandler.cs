@@ -118,10 +118,6 @@ public class BossHandler : EnemyController
             _collider.isTrigger = true;
         }
     },
-    { AttackState.Nothing, () =>
-        {
-        }
-    }
 };
 
         // main awake
@@ -166,7 +162,7 @@ public class BossHandler : EnemyController
 
                 if (distSq < radius * radius)
                 {
-                    StartCoroutine(_playerM.TakeDamage(15));
+                    if (!_playerM.CoolDown) { StartCoroutine(_playerM.TakeDamage(15)); }
                 }
                 break;
             case AttackState.CloseRange:
@@ -372,8 +368,6 @@ public class BossHandler : EnemyController
             Vector3 randomPos = _playerAttacking.transform.position + new Vector3(UnityEngine.Random.Range(-_radiusOfTarget, _radiusOfTarget), UnityEngine.Random.Range(-_radiusOfTarget, _radiusOfTarget), 0);
             if (_attackCount == 2)
             {
-                //Vector3 dPlayerToBossX = Mathf.Abs(_playerAttacking.transform.position - transform.position);
-                //Vector3 dPlayerToBossY = Mathf.Abs(_playerAttacking.transform.position - transform.position);
                 randomPos = Vector3.Lerp(_playerAttacking.transform.position, transform.position, UnityEngine.Random.Range(0f, 0.5f));
             }
             _throwSwords[_attackCount].transform.DOMove(randomPos, 0.5f).OnComplete(() =>
@@ -482,8 +476,8 @@ public class BossHandler : EnemyController
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        PlayerMovement_S collisionMovement = collision.GetComponentInParent<PlayerMovement_S>();
-        if (collisionMovement)
+        PlayerMovement_S collisionMovement = collision.GetComponent<PlayerMovement_S>();
+        if (collisionMovement && !_playerM.CoolDown)
         {
             StartCoroutine(collisionMovement.TakeDamage(15));
         }

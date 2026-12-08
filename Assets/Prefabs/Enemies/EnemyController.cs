@@ -7,10 +7,9 @@ public class EnemyController : MonoBehaviour
     [Header("Basic Stats")]
     [SerializeField] protected float _health;
     [SerializeField] protected float _maxHealth;
-    protected bool _takingDamage = false;
-    protected float _takeDamageCount = 0.1f;
+    public bool _takingDamage = false;
+    protected float _takeDamageCount = 0.5f;
     //[SerializeField] protected string _name;
-
     public float Health { get { return _health; } }
 
     [Header("Player")]
@@ -31,7 +30,7 @@ public class EnemyController : MonoBehaviour
 
     public void TakeDamage(float damage)
     {
-        if (_takingDamage == false) { _health -= damage; _takingDamage = true; _takeDamageCount = 0.5f; }
+        if (_takingDamage == false) { Debug.Log("Taking damage"); _health -= damage; _takingDamage = true; _takeDamageCount = 0.5f; }
     }
 
     protected void Update()

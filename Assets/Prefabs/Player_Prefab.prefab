@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8254733000387720251}
   - component: {fileID: 7540248001304353523}
-  m_Layer: 3
+  m_Layer: 0
   m_Name: PlayerArt_Placeholder
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -173,7 +173,7 @@ GameObject:
   - component: {fileID: 4661909436282234003}
   - component: {fileID: 8894668357724134834}
   - component: {fileID: 180996519217916895}
-  m_Layer: 3
+  m_Layer: 0
   m_Name: Canvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -275,7 +275,7 @@ GameObject:
   - component: {fileID: 5021799450603119099}
   - component: {fileID: 3781822536254723902}
   - component: {fileID: 28362535843469021}
-  m_Layer: 3
+  m_Layer: 0
   m_Name: Border
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -350,7 +350,7 @@ GameObject:
   - component: {fileID: 5169720077751691473}
   - component: {fileID: 6715282360113433411}
   - component: {fileID: 740661576086729982}
-  m_Layer: 3
+  m_Layer: 0
   m_Name: HealthDisplay
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -581,7 +581,7 @@ GameObject:
   - component: {fileID: 3647030156416631283}
   - component: {fileID: 3956146285823315650}
   - component: {fileID: 5325101858451130747}
-  m_Layer: 3
+  m_Layer: 0
   m_Name: PlayerName
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -902,7 +902,7 @@ GameObject:
   - component: {fileID: 4995191334860650762}
   - component: {fileID: 6715574017860800902}
   - component: {fileID: 4831013517299660400}
-  m_Layer: 3
+  m_Layer: 0
   m_Name: PlayerStats
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1005,7 +1005,7 @@ GameObject:
   - component: {fileID: 5677619546124595440}
   - component: {fileID: 935975993888938252}
   - component: {fileID: 288137417123372619}
-  m_Layer: 3
+  m_Layer: 0
   m_Name: DamageScreen
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1081,7 +1081,7 @@ GameObject:
   - component: {fileID: 6815400172453948495}
   - component: {fileID: 3496029432754117478}
   - component: {fileID: 7961632139488861615}
-  m_Layer: 3
+  m_Layer: 0
   m_Name: Player_Prefab
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -1323,7 +1323,7 @@ GameObject:
   - component: {fileID: 5435554045601446055}
   - component: {fileID: 3214684199809122914}
   - component: {fileID: 6828006257335234364}
-  m_Layer: 3
+  m_Layer: 0
   m_Name: Fill
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1397,7 +1397,7 @@ GameObject:
   m_Component:
   - component: {fileID: 80965969179828859}
   - component: {fileID: 3071238383088522349}
-  m_Layer: 3
+  m_Layer: 0
   m_Name: HealthBar
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1487,7 +1487,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8328025349703063496}
   - component: {fileID: 6412411229789375938}
-  m_Layer: 3
+  m_Layer: 0
   m_Name: ColliderBox
   m_TagString: Untagged
   m_Icon: {fileID: 0}
