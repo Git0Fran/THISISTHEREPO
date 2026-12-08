@@ -38,6 +38,7 @@ public class ArcherEnemy : EnemyController
     {
         base.Awake();
         agent = GetComponent<NavMeshAgent>();
+        agent.obstacleAvoidanceType = ObstacleAvoidanceType.NoObstacleAvoidance;
         agent.updateRotation = false;
         agent.updateUpAxis = false;
         agent.speed = patrolSpeed;
@@ -70,7 +71,7 @@ public class ArcherEnemy : EnemyController
     //-------------------------------------------------------------------------
     void Update()
     {
-        if (!agent.isOnNavMesh || player == null) return;
+        if (!agent.isOnNavMesh || player == null || died) return;
 
         base.Update();
         float dist = Vector2.Distance(transform.position, player.position);
@@ -139,8 +140,6 @@ public class ArcherEnemy : EnemyController
 
         if (!agent.pathPending && agent.remainingDistance <= agent.stoppingDistance)
         {
-
-
             waitTimer -= Time.deltaTime;
 
             if (waitTimer <= 0f)
@@ -195,9 +194,15 @@ public class ArcherEnemy : EnemyController
         }
     }
 
-    IEnumerator Wait(float time, GameObject bullet)
+    IEnumerator Wait(float time, GameObject gameObject)
     {
         yield return new WaitForSeconds(time);
-        Destroy(bullet);
+        Destroy(gameObject);
+    }
+
+    protected override void Died()
+    {
+        died = true;
+        StartCoroutine(Wait(3f, gameObject));
     }
 }

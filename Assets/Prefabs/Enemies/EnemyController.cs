@@ -12,6 +12,11 @@ public class EnemyController : MonoBehaviour
     //[SerializeField] protected string _name;
     public float Health { get { return _health; } }
 
+    [SerializeField] private CircleCollider2D attackRadius;
+    public CircleCollider2D AttackRadius { get { return attackRadius; } }
+
+    protected bool died = false;
+
     [Header("Player")]
     [SerializeField] protected GameObject _playerAttacking;
     protected PlayerMovement_S _playerM;
@@ -37,7 +42,7 @@ public class EnemyController : MonoBehaviour
     {
         if (_health <= 0)
         {
-            Die();
+            Died();
         }
         if (_takeDamageCount <= 0) { _takingDamage = false; }
         else { _takeDamageCount -= Time.deltaTime; }
@@ -45,8 +50,5 @@ public class EnemyController : MonoBehaviour
         _healthDisplay.text = $"{_health}/{_maxHealth}";
     }
 
-    private void Die()
-    {
-
-    }
+    protected virtual void Died() { }
 }

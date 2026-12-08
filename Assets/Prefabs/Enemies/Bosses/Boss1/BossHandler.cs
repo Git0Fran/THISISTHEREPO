@@ -139,6 +139,8 @@ public class BossHandler : EnemyController
     {
         base.Update();
 
+        if (died) { return; }
+
         DisableAll();
         float radius = _wave.transform.localScale.x * 0.5f;
         float distSq = Vector3.SqrMagnitude(_wave.transform.position - _playerAttacking.transform.position);
@@ -487,5 +489,17 @@ public class BossHandler : EnemyController
     {
         yield return new WaitForSeconds(time);
         AttackFinish();
+    }
+
+    IEnumerator Die(float time, GameObject gameObject)
+    {
+        yield return new WaitForSeconds(time);
+        Destroy(gameObject);
+    }
+
+    protected override void Died()
+    {
+        died = true;
+        StartCoroutine(Die(3f, gameObject));
     }
 }

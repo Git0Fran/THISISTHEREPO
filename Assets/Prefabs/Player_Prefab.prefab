@@ -1158,6 +1158,7 @@ MonoBehaviour:
   currentHealth: 100
   healthSlider: {fileID: 3071238383088522349}
   healthDisplay: {fileID: 740661576086729982}
+  buddy: {fileID: 0}
   atk: 10
   slashWave: {fileID: 4870571215097601867}
   playerCamera: {fileID: 0}
@@ -1307,6 +1308,38 @@ MonoBehaviour:
         m_CallState: 2
     m_ActionId: 8fefea0f-5789-4f9b-8418-146937b43da3
     m_ActionName: 'Player/Parry[/Keyboard/f]'
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 3496029432754117478}
+        m_TargetAssemblyTypeName: PlayerMovement_S, Assembly-CSharp
+        m_MethodName: SendBuddy
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: 4ce7f21d-9a36-4ac2-99a7-041c34736d8f
+    m_ActionName: 'Player/SendBuddy[/Mouse/rightButton]'
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 3496029432754117478}
+        m_TargetAssemblyTypeName: PlayerMovement_S, Assembly-CSharp
+        m_MethodName: CallBuddy
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: 1969b098-7955-400d-bc6d-99aa7e567dc2
+    m_ActionName: 'Player/CallBuddy1[/Keyboard/q]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: Player

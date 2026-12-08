@@ -28,6 +28,9 @@ public class PlayerMovement_S : MonoBehaviour
     [SerializeField] private TMP_Text healthDisplay;
 
 
+    [Header("Buddy")]
+    [SerializeField] private BuddyController buddy;
+
     private Rigidbody2D rb;
     private Vector2 moveInput;
     private Vector2 lastDirection = Vector2.down;
@@ -240,9 +243,8 @@ public class PlayerMovement_S : MonoBehaviour
 
     public void Fire(InputAction.CallbackContext context)
     {
-        if (canFire)
-        { 
-
+        if (canFire && !isStunned)
+        {
             // set can fire to false and wait the attack timer
             canFire = !canFire;
             attackTimer = .5f;
@@ -253,7 +255,7 @@ public class PlayerMovement_S : MonoBehaviour
 
     public void Slash(InputAction.CallbackContext context)
     {
-        if (canFire)
+        if (canFire && !isStunned)
         {
             // set can fire to false and wait the attack timer
             canFire = !canFire;
@@ -277,6 +279,19 @@ public class PlayerMovement_S : MonoBehaviour
             // same animation as basic attack
             // code to see bullets are inside the player.
         }
+    }
+
+    public void CallBuddy(InputAction.CallbackContext context)
+    {
+        buddy.TraveledLocation = new Vector3(0f, 0f, 0f);
+        buddy.buddyState = BuddyController.BuddyState.OnPlayer;
+    }
+
+    public void SendBuddy(InputAction.CallbackContext context)
+    {
+        Vector2 mouseScreenPos = Mouse.current.position.ReadValue();
+        buddy.TraveledLocation = Camera.main.ScreenToWorldPoint(mouseScreenPos);
+        buddy.buddyState = BuddyController.BuddyState.Traveled;
     }
 
     public IEnumerator Parry(float duration)
