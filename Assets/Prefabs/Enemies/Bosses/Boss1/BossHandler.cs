@@ -164,7 +164,7 @@ public class BossHandler : EnemyController
 
                 if (distSq < radius * radius)
                 {
-                    if (!_playerM.CoolDown) { StartCoroutine(_playerM.TakeDamage(15)); }
+                    if (!_playerM.CoolDown) { _playerM.TakeDamage(15); }
                 }
                 break;
             case AttackState.CloseRange:
@@ -481,7 +481,7 @@ public class BossHandler : EnemyController
         PlayerMovement_S collisionMovement = collision.GetComponent<PlayerMovement_S>();
         if (collisionMovement && !_playerM.CoolDown)
         {
-            StartCoroutine(collisionMovement.TakeDamage(15));
+            collisionMovement.TakeDamage(15);
         }
     }
 

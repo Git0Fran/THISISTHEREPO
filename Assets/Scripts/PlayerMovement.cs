@@ -9,7 +9,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using static UnityEditor.PlayerSettings;
 
-public class PlayerMovement_S : MonoBehaviour
+public class PlayerMovement_S : MainController
 {
     [Header("Movement")]
     [SerializeField] private float moveSpeed = 5f;
@@ -21,17 +21,11 @@ public class PlayerMovement_S : MonoBehaviour
     [SerializeField] private float dashCooldown = 0.5f;
     [SerializeField] private SpriteRenderer spriteRenderer;
 
-    [Header("Player Health")]
-    [SerializeField] private float maxHealth = 100.0f;
-    [SerializeField] private float currentHealth = 100.0f;
-    [SerializeField] private Slider healthSlider;
     [SerializeField] private TMP_Text healthDisplay;
-
 
     [Header("Buddy")]
     [SerializeField] private BuddyController buddy;
 
-    private Rigidbody2D rb;
     private Vector2 moveInput;
     private Vector2 lastDirection = Vector2.down;
 
@@ -41,10 +35,8 @@ public class PlayerMovement_S : MonoBehaviour
     private float attackTimer;
     private float nextDashTime;
     private bool waitFinished = false;
-    private bool isTakingDamage = false;
     private bool isStunned = false;
 
-    public bool IsTakingDamage { get { return isTakingDamage; } }
     public bool IsStunned { get { return isStunned; } }
 
     [Header("Attack")]
@@ -60,19 +52,12 @@ public class PlayerMovement_S : MonoBehaviour
     private EnemyController enemy;
     public EnemyController Enemy { set { enemy = value; } }
 
-    private bool cooldown = false;
-
-    public bool CoolDown {  get { return cooldown; } }
-
     [SerializeField] Camera playerCamera;
     [SerializeField] UnityEngine.UI.Image takeDamageScreen;
 
     void Start()
     {
-        rb = GetComponent<Rigidbody2D>();
-        healthSlider.value = maxHealth;
-        healthSlider.minValue = 0;
-        healthSlider.maxValue = maxHealth;
+        base.Start();
     }
 
     void Update()
@@ -81,7 +66,7 @@ public class PlayerMovement_S : MonoBehaviour
         {
             StunnedSpriteAnim();
         }
-        healthSlider.value = currentHealth;
+        base.Update();
         healthDisplay.text = $"{currentHealth}/{maxHealth}";
     }
 
@@ -121,16 +106,18 @@ public class PlayerMovement_S : MonoBehaviour
         rb.linearVelocity = moveInput * moveSpeed;
     }
 
-    public IEnumerator TakeDamage(float damage)
+    public override void TakeDamage(float damage)
     {
-        if (currentHealth <= damage) { currentHealth = 0; PlayerDied(); }
-        else { currentHealth -= damage; }
+        base.TakeDamage(damage);
+        StartCoroutine(DamageAnim());
+    }
+
+    public IEnumerator DamageAnim()
+    {
         UnityEngine.Color orgScreenColor = takeDamageScreen.color;
         Vector3 orgPosCam = playerCamera.transform.position;
 
         // disables being damaged
-        cooldown = true;
-        isTakingDamage = true;
         DamagedSpriteAnim();
 
         // lambda function to turn off color
@@ -142,26 +129,23 @@ public class PlayerMovement_S : MonoBehaviour
         StartCoroutine(Wait<UnityEngine.Color>(0.2f, turnOffScreen, orgScreenColor));
 
         // start the wait
-        Debug.Log("Started the real wait");
         yield return new WaitForSeconds(1);
-        Debug.Log("Ended the real wait");
 
         // end of function
-        Debug.Log("Can take damage now");
         cooldown = false;
         isTakingDamage = false;
         playerCamera.transform.position = orgPosCam;
     }
 
-    public void PlayerDied()
+    public override void Died()
     {
-
+        base.Died();
     }
 
     public void Stunned(float damage, float duration)
     {
         if (cooldown) { return; }
-        if (currentHealth <= damage) { currentHealth = 0; PlayerDied(); }
+        if (currentHealth <= damage) { currentHealth = 0; Died(); }
         else { currentHealth -= damage; }
         canMove = false;
         cooldown = true;
@@ -184,10 +168,8 @@ public class PlayerMovement_S : MonoBehaviour
 
     public IEnumerator Wait<T>(float duration, System.Action<T> action, T value)
     {
-        Debug.Log("Started wait");
         yield return new WaitForSeconds(duration);
         action(value);
-        Debug.Log("Ended wait");
     }
 
     public IEnumerator Wait(float duration, System.Action action)
@@ -204,6 +186,7 @@ public class PlayerMovement_S : MonoBehaviour
 
         takeDamageScreen.color = color;
     }
+
     public void StunnedSpriteAnim()
     {
         UnityEngine.Color color = spriteRenderer.color;
@@ -275,7 +258,7 @@ public class PlayerMovement_S : MonoBehaviour
             // set can fire to false and wait the attack timer
             canFire = !canFire;
             attackTimer = .7f;
-            Parry(0.2f);
+            //ParryAttack(0.2f);
             // same animation as basic attack
             // code to see bullets are inside the player.
         }
@@ -294,7 +277,7 @@ public class PlayerMovement_S : MonoBehaviour
         buddy.buddyState = BuddyController.BuddyState.Traveled;
     }
 
-    public IEnumerator Parry(float duration)
+    public IEnumerator ParryAttack(float duration)
     {
         parried = true;
         yield return new WaitForSeconds(duration);

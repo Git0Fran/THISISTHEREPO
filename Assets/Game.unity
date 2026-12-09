@@ -784,6 +784,18 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1458824590}
+    - target: {fileID: 4234970174552958604, guid: 9253f032992e032409d58a2944156a5f, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4234970174552958604, guid: 9253f032992e032409d58a2944156a5f, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4471254632078621828, guid: 9253f032992e032409d58a2944156a5f, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5660163670664781484, guid: 9253f032992e032409d58a2944156a5f, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -839,6 +851,10 @@ PrefabInstance:
     - target: {fileID: 8469718203825686283, guid: 9253f032992e032409d58a2944156a5f, type: 3}
       propertyPath: m_Layer
       value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 8469718203825686283, guid: 9253f032992e032409d58a2944156a5f, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8681031975289844776, guid: 9253f032992e032409d58a2944156a5f, type: 3}
       propertyPath: buddyController

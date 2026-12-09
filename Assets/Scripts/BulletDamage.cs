@@ -10,8 +10,7 @@ public class BulletDamage : MonoBehaviour
         PlayerMovement_S playerController = collision.GetComponentInParent<PlayerMovement_S>();
         if (playerController && !playerController.CoolDown)
         {
-            Debug.Log("Ran damage");
-            StartCoroutine(playerController.TakeDamage(_damage));
+            playerController.TakeDamage(_damage);
         }
     }
 }

@@ -1,18 +1,27 @@
+using DG.Tweening;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.AI;
 
-public class BuddyController : MonoBehaviour
+public class BuddyController : MainController
 {
     [SerializeField] private Transform player;
     [SerializeField] private float acceleration = 50f;
+    [SerializeField] private CircleCollider2D buddyCollider;
+    [SerializeField] private GameObject bullet;
+    private float bulletTimer = 1.0f;
+
+    public float maxRange = 6f; // the acceptable distance the player can be in
 
     private NavMeshAgent agent;
-    private Rigidbody2D rb;
 
-    private Vector3 traveledLocation = new Vector3(0f,0f,0f);
-    private Vector3 attackLocation = new Vector3(0f,0f,0f);
+    private bool hasArrived = false;
+
+    private Vector3 traveledLocation = new Vector3(0f, 0f, 0f);
+    private Vector3 attackLocation = new Vector3(0f, 0f, 0f);
 
     public Vector3 TraveledLocation { set { traveledLocation = value; } }
+    public Vector3 AttackLocation { set { attackLocation = value; } }
 
     public enum BuddyState
     {
@@ -31,11 +40,12 @@ public class BuddyController : MonoBehaviour
         agent.updateRotation = false;
         agent.updateUpAxis = false;
         agent.updatePosition = false; // Rigidbody moves body
-        InvokeRepeating(nameof(UpdateDestination), 0f, 0.2f);
-        buddyState = BuddyState.Attackable;
+        buddyState = BuddyState.OnPlayer;
+        maxRange = buddyCollider.radius;
+        base.Start();
     }
 
-    void UpdateDestination()
+    void Update()
     {
         if (player != null && agent.isOnNavMesh)
         {
@@ -48,32 +58,98 @@ public class BuddyController : MonoBehaviour
             {
                 agent.SetDestination(traveledLocation);
             }
+            else if (buddyState == BuddyState.Attackable)
+            {
+                agent.SetDestination(attackLocation);
+            }
         }
     }
 
     void FixedUpdate()
     {
+        base.Update();
         agent.nextPosition = rb.position; // keep agent in sync with the real body
         Vector2 desired = agent.desiredVelocity;
-        rb.linearVelocity = Vector2.MoveTowards(rb.linearVelocity, desired, acceleration * Time.fixedDeltaTime);
-        if (buddyState == BuddyState.Traveled && !agent.pathPending && agent.remainingDistance <= agent.stoppingDistance)
+        if (!agent.pathPending && agent.hasPath && agent.remainingDistance <= Mathf.Max(agent.stoppingDistance, 0.1f))
         {
+            if (!hasArrived)
+            {
+                hasArrived = true;
+                agent.isStopped = true;
+                rb.linearVelocity = Vector2.zero;
+            }
+        }
+        else
+        {
+            hasArrived = false;
+            agent.isStopped = false;
+            rb.linearVelocity = Vector2.MoveTowards(rb.linearVelocity, desired, acceleration * Time.fixedDeltaTime);
+        }
+        if (buddyState == BuddyState.Traveled && hasArrived)
+        {
+            Debug.Log("Attackable now with traveld and hasArrived true");
             buddyState = BuddyState.Attackable;
         }
     }
 
     public void AttackEnemy(GameObject enemy)
     {
+        if (hasArrived)
+        {
+            Debug.Log("attacking enemy with bullet");
+            if (bulletTimer <= 0)
+            {
+                float dist = Vector2.Distance(transform.position, player.position);
+                if (dist > maxRange) { return; }
+                Vector3 shootLocation = enemy.transform.position;
+                GameObject cloneBullet = Instantiate(bullet, transform.position, Quaternion.identity);
+                MeshRenderer sr = cloneBullet.GetComponent<MeshRenderer>();
+                cloneBullet.SetActive(true);
+                cloneBullet.transform.DOMove(shootLocation, 0.5f).OnComplete(() =>
+                {
+                    Destroy(sr);
+                    BulletWait(3f, cloneBullet);
+                });
+                bulletTimer = 1.0f;
+            }
+            else
+            {
+                bulletTimer -= Time.deltaTime;
+            }
+        }
+    }
+
+    public void MoveToEnemy(GameObject enemy)
+    {
         EnemyController enemyController = enemy.GetComponent<EnemyController>();
         if (enemyController)
         {
-            Debug.Log("attacking enemy");
             Vector3 enemyPos = enemy.transform.position;
             float radius = enemyController.AttackRadius.radius;
             Vector3 dir = (enemy.transform.position - transform.position).normalized;
             Vector3 targetPos = transform.position + dir * radius;
             attackLocation = targetPos;
-            agent.SetDestination(attackLocation);
         }
+    }
+
+    public override void TakeDamage(float damage)
+    {
+        base.TakeDamage(damage);
+        Wait(1);
+    }
+
+    IEnumerator BulletWait(float time, GameObject gameObject)
+    {
+        yield return new WaitForSeconds(time);
+        Destroy(gameObject);
+    }
+
+    public IEnumerator Wait(float duration)
+    {
+        yield return new WaitForSeconds(duration);
+
+        // end of function
+        cooldown = false;
+        isTakingDamage = false;
     }
 }
