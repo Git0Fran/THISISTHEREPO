@@ -7,10 +7,10 @@ public class BulletDamage : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        PlayerMovement_S playerController = collision.GetComponentInParent<PlayerMovement_S>();
-        if (playerController && !playerController.CoolDown)
+        MainController mainController = collision.gameObject.GetComponentInParent<MainController>();
+        if (mainController && !mainController.CoolDown)
         {
-            playerController.TakeDamage(_damage);
+            mainController.TakeDamage(_damage);
         }
     }
 }

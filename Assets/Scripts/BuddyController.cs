@@ -9,7 +9,7 @@ public class BuddyController : MainController
     [SerializeField] private float acceleration = 50f;
     [SerializeField] private CircleCollider2D buddyCollider;
     [SerializeField] private GameObject bullet;
-    private float bulletTimer = 1.0f;
+    private float bulletTimer = 0.1f;
 
     public float maxRange = 6f; // the acceptable distance the player can be in
 
@@ -41,7 +41,6 @@ public class BuddyController : MainController
         agent.updateUpAxis = false;
         agent.updatePosition = false; // Rigidbody moves body
         buddyState = BuddyState.OnPlayer;
-        maxRange = buddyCollider.radius;
         base.Start();
     }
 
@@ -87,7 +86,6 @@ public class BuddyController : MainController
         }
         if (buddyState == BuddyState.Traveled && hasArrived)
         {
-            Debug.Log("Attackable now with traveld and hasArrived true");
             buddyState = BuddyState.Attackable;
         }
     }
@@ -96,21 +94,24 @@ public class BuddyController : MainController
     {
         if (hasArrived)
         {
-            Debug.Log("attacking enemy with bullet");
             if (bulletTimer <= 0)
             {
-                float dist = Vector2.Distance(transform.position, player.position);
+                float dist = Vector2.Distance(transform.position, enemy.transform.position);
+                Vector3 direction = (enemy.transform.position - transform.position).normalized;
                 if (dist > maxRange) { return; }
-                Vector3 shootLocation = enemy.transform.position;
+                float overshootDistance = 1f;
+                Vector3 shootLocation = enemy.transform.position + direction * overshootDistance;
                 GameObject cloneBullet = Instantiate(bullet, transform.position, Quaternion.identity);
-                MeshRenderer sr = cloneBullet.GetComponent<MeshRenderer>();
+                SpriteRenderer sr = cloneBullet.GetComponent<SpriteRenderer>();
                 cloneBullet.SetActive(true);
                 cloneBullet.transform.DOMove(shootLocation, 0.5f).OnComplete(() =>
                 {
-                    Destroy(sr);
-                    BulletWait(3f, cloneBullet);
+                    Destroy(cloneBullet);
+                    //Destroy(sr);
+                    //BulletWait(3f, cloneBullet);
                 });
-                bulletTimer = 1.0f;
+                bulletTimer = 0.1f;
+                Debug.Log("attack valid enemy");
             }
             else
             {
@@ -127,8 +128,10 @@ public class BuddyController : MainController
             Vector3 enemyPos = enemy.transform.position;
             float radius = enemyController.AttackRadius.radius;
             Vector3 dir = (enemy.transform.position - transform.position).normalized;
-            Vector3 targetPos = transform.position + dir * radius;
+            Vector3 offset = new Vector3(0f, 1.7f, 0f);
+            Vector3 targetPos = transform.position + (dir * radius) + offset;
             attackLocation = targetPos;
+            Debug.Log("Move to valid enemy");
         }
     }
 

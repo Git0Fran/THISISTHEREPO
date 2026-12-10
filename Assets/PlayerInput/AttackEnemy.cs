@@ -12,9 +12,9 @@ public class AttackEnemy : MonoBehaviour
         _currentEnemyController = GetComponent<EnemyController>();
     }
 
-    private void OnTriggerEnter2D(Collider2D collision)
+    private void OnTriggerStay2D(Collider2D collision)
     {
-        EnemyController enemyController = collision.gameObject.GetComponent<EnemyController>();
+        EnemyController enemyController = collision.GetComponentInParent<EnemyController>();
         if (enemyController)
         {
             _player.InRange = true;

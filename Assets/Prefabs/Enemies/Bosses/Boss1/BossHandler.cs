@@ -1,4 +1,5 @@
 using DG.Tweening;
+using JetBrains.Annotations;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -53,10 +54,10 @@ public class BossHandler : EnemyController
         Nothing = 0,
         Jump = 4,
         Throw = 2,
-        // temp remove wave attack
-        Wave = 5,
+        Wave = 3,
         CloseRange = 1,
-        Dash = 3,
+        // dash is non existant, we can use for a different boss
+        //Dash = 3,
     }
 
     private Dictionary<AttackState, Action> AttackStateStartFunc;
@@ -78,7 +79,6 @@ public class BossHandler : EnemyController
         base.Awake();
         //Start up
         _healthSlider.value = _maxHealth;
-        _playerM = _playerAttacking.GetComponent<PlayerMovement_S>();
 
         AttackStateStartFunc = new Dictionary<AttackState, Action>{
     { AttackState.Jump, () =>
@@ -111,13 +111,12 @@ public class BossHandler : EnemyController
             _timer = 1.0f;
         }
     },
-    { AttackState.Dash, () =>
-        {
-            _currentAttackState = AttackState.Dash;
-            _timer = 2.0f;
-            _collider.isTrigger = true;
-        }
-    },
+    //{ AttackState.Dash, () =>
+    //    {
+    //        _currentAttackState = AttackState.Dash;
+    //        _timer = 2.0f;
+    //    }
+    //},
 };
 
         // main awake
@@ -134,16 +133,19 @@ public class BossHandler : EnemyController
             sword.GetComponent<CollideAttack>().enabled = false;
         }
     }
-
+    
     protected void Update()
     {
         base.Update();
 
-        if (died) { return; }
-
+        if (died || _targetAttacking == null) { return; }
+       
+        MainController mainController = _targetAttacking.GetComponent<MainController>();
+        if (!mainController) { return; }
+        else { _mController = mainController; }
         DisableAll();
         float radius = _wave.transform.localScale.x * 0.5f;
-        float distSq = Vector3.SqrMagnitude(_wave.transform.position - _playerAttacking.transform.position);
+        float distSq = Vector3.SqrMagnitude(_wave.transform.position - _targetAttacking.transform.position);
 
         if (_health <= (float)BossPhase.HalfHP)
         {
@@ -164,14 +166,24 @@ public class BossHandler : EnemyController
 
                 if (distSq < radius * radius)
                 {
-                    if (!_playerM.CoolDown) { _playerM.TakeDamage(15); }
+                    if (!_mController.CoolDown) { _mController.TakeDamage(15); }
                 }
                 break;
             case AttackState.CloseRange:
                 CloseRange();
                 if (distSq < radius * radius)
                 {
-                    _playerM.Stunned(15, 2);
+                    if (!_mController.IsTakingDamage)
+                    {
+                        if (_mController is PlayerMovement_S playerM)
+                        {
+                            playerM.Stunned(15, 2);
+                        }
+                        else
+                        {
+                            _mController.TakeDamage(15);
+                        }
+                    }
                 }
                 break;
             case AttackState.Throw:
@@ -186,33 +198,60 @@ public class BossHandler : EnemyController
                     }
 
                     _lr.SetPosition(_points.Count, _points[0]);
-                    if (_areaInsideSwords.OverlapPoint(_playerAttacking.transform.position))
+                    if (_areaInsideSwords.OverlapPoint(_targetAttacking.transform.position))
                     {
-                        if (!_playerM.IsTakingDamage)
+                        if (!_mController.IsTakingDamage)
                         {
-                            _playerM.Stunned(15, 2);
+                            if (_mController is PlayerMovement_S playerM)
+                            {
+                                playerM.Stunned(15, 2);
+                            }
+                            else
+                            {
+                                _mController.TakeDamage(15);
+                            }
                         }
                     }
                 }
                 for (int i = 0; i < _attackCount; i++)
                 {
                     // switch with collsion2d
-                    if (Vector3.SqrMagnitude(_throwSwords[i].transform.position - _playerAttacking.transform.position) < 0.01f)
+                    if (Vector3.SqrMagnitude(_throwSwords[i].transform.position - _targetAttacking.transform.position) < 0.01f)
                     {
-                        _playerM.Stunned(15, 2);
+                        if (!_mController.IsTakingDamage)
+                        {
+                            if (_mController is PlayerMovement_S playerM)
+                            {
+                                playerM.Stunned(15, 2);
+                            }
+                            else
+                            {
+                                _mController.TakeDamage(15);
+                            }
+                        }
                     }
                     //_throwSwords[i].GetComponent<CollideAttack>().enabled = true;
                 }
                 break;
-            case AttackState.Dash:
-                {
-                    DashAttack();
-                    if (Vector3.SqrMagnitude(transform.position - _playerAttacking.transform.position) < 1.5f)
-                    {
-                        _playerM.Stunned(15, 2);
-                    }
-                    break;
-                }
+            //case AttackState.Dash:
+            //    {
+            //        DashAttack();
+            //        if (Vector3.SqrMagnitude(transform.position - _targetAttacking.transform.position) < 1.5f)
+            //        {
+            //            if (!_mController.IsTakingDamage)
+            //            {
+            //                if (_mController is PlayerMovement_S playerM)
+            //                {
+            //                    playerM.Stunned(15, 2);
+            //                }
+            //                else
+            //                {
+            //                    _mController.TakeDamage(15);
+            //                }
+            //            }
+            //        }
+            //        break;
+            //    }
             case AttackState.Nothing:
                 {
                     FindNewAttackState();
@@ -224,6 +263,7 @@ public class BossHandler : EnemyController
 
     private void FindNewAttackState()
     {
+        if (_targetAttacking == null) { return; }
         if (_timer <= 0.0f)
         {
             if (_currentBossPhase == BossPhase.HalfHP && _bossAttackCount <= 2)
@@ -234,11 +274,11 @@ public class BossHandler : EnemyController
             }
             else if (_currentBossPhase == BossPhase.LastFight && _bossAttackCount <= 4)
             {
-                _currentAttackState = AttackState.Dash;
+                //_currentAttackState = AttackState.Dash;
                 _bossAttackCount++;
                 return;
             }
-            if (Vector3.SqrMagnitude(_playerAttacking.transform.position - transform.position) < 30.0f)
+            if (Vector3.SqrMagnitude(_targetAttacking.transform.position - transform.position) < 30.0f)
             {
                 _currentAttackState = AttackState.CloseRange;
                 _timer = 1.0f;
@@ -265,7 +305,7 @@ public class BossHandler : EnemyController
         {
             case AttackState.Jump:
                 {
-                    if (Vector3.SqrMagnitude(transform.position - _playerAttacking.transform.position) < 0.01f)
+                    if (Vector3.SqrMagnitude(transform.position - _targetAttacking.transform.position) < 0.01f)
                     {
                         Debug.Log("Player damaged");
                     }
@@ -297,15 +337,15 @@ public class BossHandler : EnemyController
                     _timer = 2.0f;
                     break;
                 }
-            case AttackState.Dash:
-                {
-                    _currentAttackState = AttackState.Nothing;
-                    _timerFinished = false;
-                    _attackCount = 0;
-                    _timer = 2.0f;
-                    _collider.isTrigger = false;
-                    break;
-                }
+            //case AttackState.Dash:
+            //    {
+            //        _currentAttackState = AttackState.Nothing;
+            //        _timerFinished = false;
+            //        _attackCount = 0;
+            //        _timer = 2.0f;
+            //        _collider.isTrigger = false;
+            //        break;
+            //    }
             case AttackState.Throw:
                 {
                     _currentAttackState = AttackState.Nothing;
@@ -367,10 +407,10 @@ public class BossHandler : EnemyController
         }
         if (_timer <= 0.0f)
         {
-            Vector3 randomPos = _playerAttacking.transform.position + new Vector3(UnityEngine.Random.Range(-_radiusOfTarget, _radiusOfTarget), UnityEngine.Random.Range(-_radiusOfTarget, _radiusOfTarget), 0);
+            Vector3 randomPos = _targetAttacking.transform.position + new Vector3(UnityEngine.Random.Range(-_radiusOfTarget, _radiusOfTarget), UnityEngine.Random.Range(-_radiusOfTarget, _radiusOfTarget), 0);
             if (_attackCount == 2)
             {
-                randomPos = Vector3.Lerp(_playerAttacking.transform.position, transform.position, UnityEngine.Random.Range(0f, 0.5f));
+                randomPos = Vector3.Lerp(_targetAttacking.transform.position, transform.position, UnityEngine.Random.Range(0f, 0.5f));
             }
             _throwSwords[_attackCount].transform.DOMove(randomPos, 0.5f).OnComplete(() =>
             {
@@ -418,36 +458,36 @@ public class BossHandler : EnemyController
         }
     }
 
-    private void DashAttack()
-    {
-        if (_timerFinished) { return; }
-        if (_timer <= 0.0f)
-        {
-            float lerpTime = _currentBossPhase == BossPhase.LastFight ? 0.5f : 0.75f;
-            _timerFinished = true;
-            _spriteRenderer.color = _spriteOrgColor;
-            _collider.isTrigger = true;
-            gameObject.transform.DOMove(new Vector3(_playerAttacking.transform.localPosition.x, _playerAttacking.transform.localPosition.y, _playerAttacking.transform.localPosition.z), lerpTime).OnComplete(() =>
-            {
-                _collider.isTrigger = false;
-                StartCoroutine(Wait(lerpTime));
-            });
-        }
-        else
-        {
-            _timer -= Time.deltaTime;
-        }
-        if (_spriteRenderer.color.g > 0)
-        {
-            UnityEngine.Color color = new UnityEngine.Color(
-                    _spriteRenderer.color.r,
-                    _spriteRenderer.color.g - (Time.deltaTime * 0.8f),
-                    _spriteRenderer.color.b - (Time.deltaTime * 0.8f),
-                    _spriteRenderer.color.a
-                  );
-            _spriteRenderer.color = color;
-        }
-    }
+    //private void DashAttack()
+    //{
+    //    if (_timerFinished) { return; }
+    //    if (_timer <= 0.0f)
+    //    {
+    //        float lerpTime = _currentBossPhase == BossPhase.LastFight ? 0.5f : 0.75f;
+    //        _timerFinished = true;
+    //        _spriteRenderer.color = _spriteOrgColor;
+    //        _collider.isTrigger = true;
+    //        gameObject.transform.DOMove(new Vector3(_targetAttacking.transform.localPosition.x, _targetAttacking.transform.localPosition.y, _targetAttacking.transform.localPosition.z), lerpTime).OnComplete(() =>
+    //        {
+    //            _collider.isTrigger = false;
+    //            StartCoroutine(Wait(lerpTime));
+    //        });
+    //    }
+    //    else
+    //    {
+    //        _timer -= Time.deltaTime;
+    //    }
+    //    if (_spriteRenderer.color.g > 0)
+    //    {
+    //        UnityEngine.Color color = new UnityEngine.Color(
+    //                _spriteRenderer.color.r,
+    //                _spriteRenderer.color.g - (Time.deltaTime * 0.8f),
+    //                _spriteRenderer.color.b - (Time.deltaTime * 0.8f),
+    //                _spriteRenderer.color.a
+    //              );
+    //        _spriteRenderer.color = color;
+    //    }
+    //}
 
     private void Jump()
     {
@@ -469,7 +509,7 @@ public class BossHandler : EnemyController
         else
         {
             // zero delay follow player
-            Vector2 newPos = Vector3.MoveTowards(transform.position, _playerAttacking.transform.position, _followPlayerSpeed * Time.deltaTime);
+            Vector2 newPos = Vector3.MoveTowards(transform.position, _targetAttacking.transform.position, _followPlayerSpeed * Time.deltaTime);
             transform.position = newPos;
             //StartCoroutine(Wait(0.5f));
             _timer -= Time.deltaTime;
@@ -478,8 +518,9 @@ public class BossHandler : EnemyController
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
+        if (_mController == null) { return; }
         PlayerMovement_S collisionMovement = collision.GetComponent<PlayerMovement_S>();
-        if (collisionMovement && !_playerM.CoolDown)
+        if (collisionMovement && !_mController.CoolDown)
         {
             collisionMovement.TakeDamage(15);
         }

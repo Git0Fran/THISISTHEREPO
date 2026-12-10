@@ -11,6 +11,8 @@ public class MainController : MonoBehaviour
     [SerializeField] protected float currentHealth = 100.0f;
     [SerializeField] protected Slider healthSlider;
 
+    [SerializeField] protected float damage = 0.0f;
+
     protected Rigidbody2D rb;
     protected bool cooldown = false;
     public bool CoolDown { get { return cooldown; } }
@@ -24,7 +26,7 @@ public class MainController : MonoBehaviour
 
     public virtual void TakeDamage(float damage)
     {
-        if (currentHealth <= damage) { currentHealth = 0; Died(); }
+        if (currentHealth <= damage) { Debug.Log("Buddy Take damage"); currentHealth = 0; Died(); }
         else { currentHealth -= damage; }
 
         cooldown = true;

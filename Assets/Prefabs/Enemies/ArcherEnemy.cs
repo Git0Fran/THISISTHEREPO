@@ -43,11 +43,11 @@ public class ArcherEnemy : EnemyController
         agent.updateUpAxis = false;
         agent.speed = patrolSpeed;
 
-        if (player == null)
-        {
-            GameObject ply = GameObject.FindWithTag("Player");
-            if (ply != null) player = ply.transform;
-        }
+        //if (player == null)
+        //{
+        //    GameObject ply = GameObject.FindWithTag("Player");
+        //    if (ply != null) player = ply.transform;
+        //}
 
         // Save the waypoint positions as coordinates so it doesn't matter that the waypoints are children of this object.
         foreach (Transform wp in waypoints)
@@ -71,65 +71,76 @@ public class ArcherEnemy : EnemyController
     //-------------------------------------------------------------------------
     void Update()
     {
-        if (!agent.isOnNavMesh || player == null || died) return;
-
+        if (!agent.isOnNavMesh || died) return;
         base.Update();
-        float dist = Vector2.Distance(transform.position, player.position);
-        Vector3 dir = (transform.position - player.position).normalized;
-        Vector3 targetPos = player.position + dir * stopDistance;
-        if (state == State.Patrol)
+        if (state == State.Patrol && player == null)
         {
-            if (dist <= detectRadius)
-            {
-                state = State.Chase;
-                agent.speed = chaseSpeed;
-                AttackPlayer();
-            }
-            else
-            {
-                Patrol();
-            }
+            Patrol();
         }
-        else if (state == State.Chase) // CHASE PART
+        if (player)
         {
-            if (dist > loseRadius)
+            _targetAttacking = player.gameObject;
+            float dist = Vector2.Distance(transform.position, player.position);
+            Vector3 dir = (transform.position - player.position).normalized;
+            Vector3 targetPos = player.position + dir * stopDistance;
+            if (state == State.Patrol)
             {
-                state = State.Patrol;
-                agent.speed = patrolSpeed;
-                GoToWaypoint();
-            }
-            else
-            {
-                agent.SetDestination(targetPos);
-                state = State.Attack;
-            }
-        }
-        else if (state == State.Attack)
-        {
-            if (attackTimer <= 0)
-            {
-                if (dist < minRange)
+                if (dist <= detectRadius)
                 {
-                    // too close
                     state = State.Chase;
-                }
-                else if (dist > maxRange)
-                {
-                    // too far
-                    state = State.Chase;
+                    agent.speed = chaseSpeed;
+                    AttackPlayer();
                 }
                 else
                 {
-                    // perfect range
+                    Patrol();
+                }
+            }
+            else if (state == State.Chase) // CHASE PART
+            {
+                if (dist > loseRadius)
+                {
+                    state = State.Patrol;
+                    agent.speed = patrolSpeed;
+                    GoToWaypoint();
+                }
+                else
+                {
+                    agent.SetDestination(targetPos);
+                    state = State.Attack;
+                }
+            }
+            else if (state == State.Attack)
+            {
+                if (attackTimer <= 0)
+                {
+                    if (dist < minRange)
+                    {
+                        // too close
+                        state = State.Chase;
+                    }
+                    else if (dist > maxRange)
+                    {
+                        // too far
+                        state = State.Chase;
+                    }
+                    else
+                    {
+                        // perfect range
+                        AttackPlayer();
+                    }
+                    attackTimer = 1.0f;
+                }
+                else
+                {
+                    attackTimer -= Time.deltaTime;
                     AttackPlayer();
                 }
-                attackTimer = 1.0f;
             }
-            else
-            {
-                attackTimer -= Time.deltaTime;
-                AttackPlayer();
-            }
+        }
+        else
+        {
+            Patrol();
         }
     }
 
@@ -177,14 +188,15 @@ public class ArcherEnemy : EnemyController
         {
             float dist = Vector2.Distance(transform.position, player.position);
             if (dist > maxRange) { return; }
-            Vector3 shootLocation = _playerAttacking.transform.position;
+            Vector3 shootLocation = _targetAttacking.transform.position;
             GameObject cloneBullet = Instantiate(bullet, transform.position, Quaternion.identity);
             MeshRenderer sr = cloneBullet.GetComponent<MeshRenderer>();
             cloneBullet.SetActive(true);
             cloneBullet.transform.DOMove(shootLocation, 0.5f).OnComplete(() =>
             {
-                Destroy(sr);
-                Wait(3f, cloneBullet);
+                Destroy(cloneBullet);
+                //Destroy(sr);
+                //Wait(3f, cloneBullet);
             });
             bulletTimer = 1.0f;
         }

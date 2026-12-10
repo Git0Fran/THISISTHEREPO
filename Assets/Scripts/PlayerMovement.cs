@@ -29,6 +29,8 @@ public class PlayerMovement_S : MainController
     private Vector2 moveInput;
     private Vector2 lastDirection = Vector2.down;
 
+    private Animator animator;
+
     private bool isDashing = false;
     private Vector2 dashDirection;
     private float dashEndTime;
@@ -57,6 +59,7 @@ public class PlayerMovement_S : MainController
 
     void Start()
     {
+        animator = GetComponent<Animator>();
         base.Start();
     }
 
@@ -77,6 +80,7 @@ public class PlayerMovement_S : MainController
             if (Time.time >= dashEndTime)
             {
                 isDashing = false;
+                animator.SetBool("IsDashing", false);
             }
             else
             {
@@ -198,13 +202,17 @@ public class PlayerMovement_S : MainController
 
     public void Move(InputAction.CallbackContext context)
     {
+        animator.SetBool("isWalking", true);
+
+        if (context.canceled) { animator.SetBool("isWalking", false); }
         moveInput = context.ReadValue<Vector2>();
+        animator.SetFloat("InputX", moveInput.x);
+        animator.SetFloat("InputY", moveInput.y);
 
         if (moveInput != Vector2.zero)
         {
             lastDirection = moveInput.normalized;
         }
-
     }
 
     public void Dash(InputAction.CallbackContext context)
@@ -219,6 +227,7 @@ public class PlayerMovement_S : MainController
         // if the player is pressing a direction, use it; otherwise use the last direction they faced.
         // (condition ? valueIfTrue : valueIfFalse is a one-line if/else)
         dashDirection = moveInput != Vector2.zero ? moveInput.normalized : lastDirection;
+        animator.SetBool("IsDashing", true);
         isDashing = true;
         dashEndTime = Time.time + dashDuration;
         nextDashTime = Time.time + dashCooldown;
@@ -272,6 +281,8 @@ public class PlayerMovement_S : MainController
 
     public void SendBuddy(InputAction.CallbackContext context)
     {
+        Debug.Log("Set buddy state to: " + buddy.buddyState);
+        Debug.Log("Buddy object: " + buddy.gameObject.name);
         Vector2 mouseScreenPos = Mouse.current.position.ReadValue();
         buddy.TraveledLocation = Camera.main.ScreenToWorldPoint(mouseScreenPos);
         buddy.buddyState = BuddyController.BuddyState.Traveled;

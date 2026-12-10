@@ -11,32 +11,30 @@ public class InRangeOfBuddy : MonoBehaviour
     {
         if (buddyController.buddyState == BuddyController.BuddyState.Traveled || buddyController.buddyState == BuddyController.BuddyState.OnPlayer)
         {
-            trigger.enabled = false;
             currentEnemy = null;
             buddyController.AttackLocation = gameObject.transform.position;
         }
         else if (buddyController.buddyState == BuddyController.BuddyState.Attackable)
         {
-            trigger.enabled = true;
             if (currentEnemy != null)
             {
                 buddyController.AttackEnemy(currentEnemy.gameObject);
             }
         }
     }
-
-    private void OnTriggerEnter2D(Collider2D collision)
+    
+    private void OnTriggerStay2D(Collider2D collision)
     {
         if (buddyController.buddyState == BuddyController.BuddyState.Attackable)
         {
-            EnemyController enemyController = collision.GetComponentInParent<EnemyController>();
-            if (currentEnemy == null)
+            EnemyController enemyController = collision.GetComponent<EnemyController>();
+            Debug.Log("Current Enemy: " + currentEnemy);
+            Debug.Log("Enemy Controller: " + enemyController);
+            Debug.Log("What its touching: " + collision);
+            if (currentEnemy == null && enemyController)
             {
+                Debug.Log(collision.gameObject);
                 currentEnemy = enemyController;
-                buddyController.MoveToEnemy(collision.gameObject);
-            }
-            else if (currentEnemy == enemyController)
-            {
                 buddyController.MoveToEnemy(collision.gameObject);
             }
         }

@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 636033257853235759}
   - component: {fileID: 3409697538925427517}
   - component: {fileID: 2389148006996233396}
+  - component: {fileID: 4361632122950937474}
   m_Layer: 11
   m_Name: Radius
   m_TagString: Untagged
@@ -106,7 +107,7 @@ CircleCollider2D:
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 4294967295
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -129,6 +130,19 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 0.5
+--- !u!114 &4361632122950937474
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 453977459264618169}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 701d06cb4fceab54ab4fec7e60b6e168, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  enemyController: {fileID: 6055715213347056607}
 --- !u!1 &1259021998835114658
 GameObject:
   m_ObjectHideFlags: 0
@@ -961,7 +975,7 @@ BoxCollider2D:
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 4294967295
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 1024
@@ -1306,7 +1320,6 @@ MonoBehaviour:
   _maxHealth: 100
   _takingDamage: 0
   attackRadius: {fileID: 2389148006996233396}
-  _playerAttacking: {fileID: 0}
   _healthSlider: {fileID: 7792798556823486629}
   _healthDisplay: {fileID: 1601089531702457976}
   _healthCanvas: {fileID: 6074269989938443413}

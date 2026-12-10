@@ -179,7 +179,7 @@ GameObject:
   - component: {fileID: 4471254632078621828}
   - component: {fileID: 5269402608788813765}
   - component: {fileID: 8681031975289844776}
-  m_Layer: 10
+  m_Layer: 12
   m_Name: RadisuOfAttack
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -274,7 +274,7 @@ CircleCollider2D:
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 4294967295
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -322,7 +322,8 @@ GameObject:
   - component: {fileID: 1726428476922783750}
   - component: {fileID: 3888299491867928127}
   - component: {fileID: 3412771338702147075}
-  m_Layer: 10
+  - component: {fileID: 4107204405551881029}
+  m_Layer: 0
   m_Name: Bullet
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -417,10 +418,10 @@ CircleCollider2D:
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 64
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 8127
   m_LayerOverridePriority: 0
   m_ForceSendLayers:
     serializedVersion: 2
@@ -434,12 +435,25 @@ CircleCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 0.5
+--- !u!114 &4107204405551881029
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6835691056681123791}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f701e7ee48440fb4596500b17987d901, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BulletDamageBuddy
+  _damage: 1
 --- !u!1 &7363722497042759928
 GameObject:
   m_ObjectHideFlags: 0
@@ -760,10 +774,12 @@ MonoBehaviour:
   maxHealth: 100
   currentHealth: 100
   healthSlider: {fileID: 4737895356485404309}
+  damage: 0
   player: {fileID: 0}
   acceleration: 25
   buddyCollider: {fileID: 5269402608788813765}
   bullet: {fileID: 6835691056681123791}
+  maxRange: 6
   buddyState: 0
 --- !u!50 &5743393864002650533
 Rigidbody2D:

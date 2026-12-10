@@ -1,0 +1,20 @@
+using UnityEngine;
+
+public class BulletDamageBuddy : MonoBehaviour
+{
+    [SerializeField] private float _damage = 1.0f;
+
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        EnemyController enemyController = collision.GetComponentInParent<EnemyController>();
+        if (enemyController && !enemyController._takingDamage)
+        {
+            enemyController.TakeDamage(_damage);
+            if (gameObject.GetComponent<SpriteRenderer>())
+            {
+                Destroy(gameObject.GetComponent<SpriteRenderer>());
+            }
+            Destroy(this);
+        }
+    }
+}
