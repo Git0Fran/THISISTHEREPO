@@ -6,12 +6,18 @@ using Unity.VisualScripting;
 
 public class MainController : MonoBehaviour
 {
-    [Header("Player Health")]
+    [Header("Health")]
     [SerializeField] protected float maxHealth = 100.0f;
     [SerializeField] protected float currentHealth = 100.0f;
     [SerializeField] protected Slider healthSlider;
 
-    [SerializeField] protected float damage = 0.0f;
+    [SerializeField] protected float defense = 0.0f;
+    [SerializeField] protected float attack = 0.0f;
+
+    [Header("Stamina")]
+    [SerializeField] protected float maxStamina = 100.0f;
+    [SerializeField] protected float currentStamina = 100.0f;
+    private float staminaTimer = 0.1f;
 
     protected Rigidbody2D rb;
     protected bool cooldown = false;
@@ -26,8 +32,10 @@ public class MainController : MonoBehaviour
 
     public virtual void TakeDamage(float damage)
     {
-        if (currentHealth <= damage) { Debug.Log("Buddy Take damage"); currentHealth = 0; Died(); }
-        else { currentHealth -= damage; }
+        float finalDamage = damage - defense;
+        if (finalDamage <= 0) { return; }
+        if (currentHealth <= finalDamage) { currentHealth = 0; Died(); }
+        else { currentHealth -= finalDamage; }
 
         cooldown = true;
         isTakingDamage = true;
@@ -44,5 +52,13 @@ public class MainController : MonoBehaviour
     protected void Update()
     {
         healthSlider.value = currentHealth;
+        if (currentStamina < maxStamina && staminaTimer <= 0)
+        {
+            currentStamina++;
+        }
+        else if (staminaTimer > 0)
+        {
+            staminaTimer += Time.deltaTime;
+        }
     }
 }

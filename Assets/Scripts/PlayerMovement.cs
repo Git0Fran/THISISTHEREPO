@@ -2,6 +2,7 @@ using DG.Tweening;
 using System.Collections;
 using System.Collections.Generic;
 using System.Drawing;
+using System.Runtime.CompilerServices;
 using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -21,7 +22,9 @@ public class PlayerMovement_S : MainController
     [SerializeField] private float dashCooldown = 0.5f;
     [SerializeField] private SpriteRenderer spriteRenderer;
 
+    [Header("UI")]
     [SerializeField] private TMP_Text healthDisplay;
+    [SerializeField] private Slider staminaSlider;
 
     [Header("Buddy")]
     [SerializeField] private BuddyController buddy;
@@ -149,8 +152,10 @@ public class PlayerMovement_S : MainController
     public void Stunned(float damage, float duration)
     {
         if (cooldown) { return; }
-        if (currentHealth <= damage) { currentHealth = 0; Died(); }
-        else { currentHealth -= damage; }
+        float finalDamage = damage - defense;
+        if (finalDamage <= 0) { finalDamage = 0; }
+        if (currentHealth <= finalDamage) { currentHealth = 0; Died(); }
+        else { currentHealth -= finalDamage; }
         canMove = false;
         cooldown = true;
         UnityEngine.Color orgColor = new UnityEngine.Color(1f, 1f, 1f, 1f);
@@ -257,6 +262,8 @@ public class PlayerMovement_S : MainController
             cloneSlash.SetActive(true);
             Rigidbody2D rbSlash = cloneSlash.GetComponent<Rigidbody2D>();
             rbSlash.linearVelocity = lastDirection * 10f;
+            // destory object in this script or in the collider script?
+            //StartCoroutine(Wait(1, destroyObject));
         }
     }
 
@@ -281,10 +288,10 @@ public class PlayerMovement_S : MainController
 
     public void SendBuddy(InputAction.CallbackContext context)
     {
-        Debug.Log("Set buddy state to: " + buddy.buddyState);
-        Debug.Log("Buddy object: " + buddy.gameObject.name);
         Vector2 mouseScreenPos = Mouse.current.position.ReadValue();
-        buddy.TraveledLocation = Camera.main.ScreenToWorldPoint(mouseScreenPos);
+        Vector3 pos = Camera.main.ScreenToWorldPoint(mouseScreenPos);
+        pos.z = 0.0f;
+        buddy.TraveledLocation = pos;
         buddy.buddyState = BuddyController.BuddyState.Traveled;
     }
 

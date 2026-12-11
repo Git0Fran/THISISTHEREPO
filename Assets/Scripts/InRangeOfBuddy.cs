@@ -6,6 +6,7 @@ public class InRangeOfBuddy : MonoBehaviour
     [SerializeField] private BuddyController buddyController;
     [SerializeField] private CircleCollider2D trigger;
     private EnemyController currentEnemy = null;
+    private GameObject currentTarget = null;
 
     private void Update()
     {
@@ -18,7 +19,7 @@ public class InRangeOfBuddy : MonoBehaviour
         {
             if (currentEnemy != null)
             {
-                buddyController.AttackEnemy(currentEnemy.gameObject);
+                buddyController.AttackEnemy(currentTarget);
             }
         }
     }
@@ -27,14 +28,15 @@ public class InRangeOfBuddy : MonoBehaviour
     {
         if (buddyController.buddyState == BuddyController.BuddyState.Attackable)
         {
-            EnemyController enemyController = collision.GetComponent<EnemyController>();
-            Debug.Log("Current Enemy: " + currentEnemy);
-            Debug.Log("Enemy Controller: " + enemyController);
-            Debug.Log("What its touching: " + collision);
-            if (currentEnemy == null && enemyController)
+            Debug.Log("colliding with " + collision);
+            EnemyController enemyController = collision.GetComponentInParent<EnemyController>();
+            //Debug.Log("Current Enemy: " + currentEnemy);
+            //Debug.Log("Enemy Controller: " + enemyController);
+            //Debug.Log("What its touching: " + collision);
+            if (currentEnemy == null && enemyController != null)
             {
-                Debug.Log(collision.gameObject);
                 currentEnemy = enemyController;
+                currentTarget = collision.gameObject;
                 buddyController.MoveToEnemy(collision.gameObject);
             }
         }

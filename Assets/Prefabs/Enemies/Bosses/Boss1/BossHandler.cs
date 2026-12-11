@@ -3,6 +3,7 @@ using JetBrains.Annotations;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Drawing;
 using System.Runtime.CompilerServices;
 using TMPro;
 using TMPro.EditorUtilities;
@@ -16,18 +17,22 @@ using static UnityEngine.GraphicsBuffer;
 public class BossHandler : EnemyController
 {
     [SerializeField] private CircleCollider2D _collider;
+    [SerializeField] private SpriteRenderer _spriteRenderer;
+    private BoxCollider2D _thisCollider;
     private float _timer;
     private bool _timerFinished = false;
     private AttackState _currentAttackState;
     private BossPhase _currentBossPhase;
+    private float _currentbossphase;
 
     private int _bossAttackCount = 0;
 
     [Header("Jump Attack")]
     [SerializeField] private Sprite _spriteWhileJumping;
+    private CircleCollider2D _jumpSpriteCollider;
     [SerializeField] private Sprite _originalSprite;
-    [SerializeField] private SpriteRenderer _spriteRenderer;
-    [SerializeField] private Color _spriteOrgColor;
+    [SerializeField] private SpriteRenderer _jumpSR;
+    [SerializeField] private UnityEngine.Color _spriteOrgColor;
     [SerializeField] private float _followPlayerSpeed = 0.1f;
 
     [Header("Charge Attack")]
@@ -52,9 +57,9 @@ public class BossHandler : EnemyController
     enum AttackState
     {
         Nothing = 0,
-        Jump = 4,
-        Throw = 2,
-        Wave = 3,
+        Jump = 2,
+        Throw = 3,
+        Wave = 4,
         CloseRange = 1,
         // dash is non existant, we can use for a different boss
         //Dash = 3,
@@ -78,17 +83,34 @@ public class BossHandler : EnemyController
     {
         base.Awake();
         //Start up
-        _healthSlider.value = _maxHealth;
+        _thisCollider = GetComponent<BoxCollider2D>();
+        _jumpSpriteCollider = _jumpSR.gameObject.GetComponent<CircleCollider2D>();
+        _currentbossphase = _maxHealth;
+        _isImmuneToDamage = true;
 
         AttackStateStartFunc = new Dictionary<AttackState, Action>{
     { AttackState.Jump, () =>
         {
+            // Old Jump func
+            //_currentAttackState = AttackState.Jump;
+            //_spriteRenderer.sprite = _spriteWhileJumping;
+            //_spriteRenderer.color = new UnityEngine.Color(_spriteRenderer.color.r, _spriteRenderer.color.g, _spriteRenderer.color.b, 0.0f);
+            //_healthCanvas.enabled = false;
+            //_collider.enabled = false;
+            //_thisCollider.isTrigger = true;
+            //_timer = 5.0f;
+
+            // new func
             _currentAttackState = AttackState.Jump;
-            _spriteRenderer.sprite = _spriteWhileJumping;
-            _spriteRenderer.color = new Color(_spriteRenderer.color.r, _spriteRenderer.color.g, _spriteRenderer.color.b, 0.0f);
-            _healthCanvas.enabled = false;
+            _jumpSR.gameObject.SetActive(true);
+            _jumpSR.transform.position = _spriteRenderer.transform.position;
+            _spriteRenderer.GetComponent<CircleCollider2D>().enabled = false;
+            _jumpSR.color = new UnityEngine.Color(_spriteRenderer.color.r, _spriteRenderer.color.g, _spriteRenderer.color.b, 0.0f);
+            _jumpSpriteCollider.enabled = false;
             _collider.enabled = false;
-            _collider.isTrigger = true;
+            _healthCanvas.enabled = false;
+            _spriteRenderer.enabled = false;
+            Debug.Log("Boss cannot take damage now");
             _timer = 5.0f;
         }
     },
@@ -123,7 +145,7 @@ public class BossHandler : EnemyController
         _currentAttackState = AttackState.Nothing;
         _currentBossPhase = BossPhase.MaxHP;
         FindNewAttackState();
-        _timer = 2.0f;
+        _timer = 0.5f;
     }
 
     public void DisableAll()
@@ -266,32 +288,42 @@ public class BossHandler : EnemyController
         if (_targetAttacking == null) { return; }
         if (_timer <= 0.0f)
         {
-            if (_currentBossPhase == BossPhase.HalfHP && _bossAttackCount <= 2)
+            if (_currentBossPhase == BossPhase.LastFight && _bossAttackCount <= 2)
             {
                 _currentAttackState = AttackState.Wave;
+                AttackStateStartFunc[(AttackState)4]();
                 _bossAttackCount++;
                 return;
             }
-            else if (_currentBossPhase == BossPhase.LastFight && _bossAttackCount <= 4)
+            if (_bossAttackCount >= 3)
             {
-                //_currentAttackState = AttackState.Dash;
-                _bossAttackCount++;
+                Debug.Log("Jump will launch");
+                _currentAttackState = AttackState.Jump;
+                AttackStateStartFunc[(AttackState)2]();
+                _bossAttackCount = 0;
                 return;
             }
-            if (Vector3.SqrMagnitude(_targetAttacking.transform.position - transform.position) < 30.0f)
+            
+            Vector2 closestPoint = _collider.ClosestPoint(_targetAttacking.transform.position);
+            float dist = Vector2.Distance(_targetAttacking.transform.position, closestPoint);
+
+            if (dist < 10.0f)
             {
                 _currentAttackState = AttackState.CloseRange;
+                AttackStateStartFunc[(AttackState)1]();
                 _timer = 1.0f;
             }
             else
             {
-                int randAtkState = UnityEngine.Random.Range(2, Enum.GetNames(typeof(AttackState)).Length);
+                int randAtkState = UnityEngine.Random.Range(3, Enum.GetNames(typeof(AttackState)).Length);
                 if (System.Enum.IsDefined(typeof(AttackState), randAtkState))
                 {
                     _currentAttackState = (AttackState)randAtkState;
                     AttackStateStartFunc[(AttackState)randAtkState]();
                 }
             }
+            _bossAttackCount++;
+            Debug.Log(_bossAttackCount);
         }
         else
         {
@@ -305,18 +337,43 @@ public class BossHandler : EnemyController
         {
             case AttackState.Jump:
                 {
-                    if (Vector3.SqrMagnitude(transform.position - _targetAttacking.transform.position) < 0.01f)
-                    {
-                        Debug.Log("Player damaged");
-                    }
-                    _spriteRenderer.sprite = _originalSprite;
-                    _spriteRenderer.color = new Color(255f, 255f, 255f, 255f);
+                    // old func
+                    //float attackRange = 8f;
+                    //if (Vector3.SqrMagnitude(_spriteRenderer.gameObject.transform.position - _targetAttacking.transform.position) < attackRange * attackRange)
+                    //{
+                    //    Debug.Log("Player damaged");
+                    //    if (!_mController.IsTakingDamage)
+                    //    {
+                    //        if (_mController is PlayerMovement_S playerM)
+                    //        {
+                    //            playerM.Stunned(15, 2);
+                    //        }
+                    //        else
+                    //        {
+                    //            _mController.TakeDamage(15);
+                    //        }
+                    //    }
+                    //}
+                    //_spriteRenderer.sprite = _originalSprite;
+                    //_spriteRenderer.color = new UnityEngine.Color(1f,1f,1f,1f);
+                    //_healthCanvas.enabled = true;
+                    //_collider.enabled = true;
+                    //_currentAttackState = AttackState.Nothing;
+                    //_timerFinished = false;
+                    //_timer = 0.5f;
+                    //_thisCollider.isTrigger = false;
+
+                    // new func
                     _healthCanvas.enabled = true;
-                    _collider.enabled = true;
+                    _jumpSpriteCollider.enabled = true;
+                    _jumpSR.GetComponent<CircleCollider2D>().enabled = false;
+                    _spriteRenderer.GetComponent<CircleCollider2D>().enabled = true;
                     _currentAttackState = AttackState.Nothing;
                     _timerFinished = false;
-                    _timer = 2.0f;
-                    _collider.isTrigger = false;
+                    _timer = 0.5f;
+                    _jumpSR.gameObject.SetActive(false);
+                    _spriteRenderer.enabled = true;
+                    _isImmuneToDamage = true;
                     break;
                 }
             case AttackState.Wave:
@@ -324,17 +381,17 @@ public class BossHandler : EnemyController
                     _currentAttackState = AttackState.Nothing;
                     _timerFinished = false;
                     _attackCount = 0;
-                    _timer = 2.0f;
+                    _timer = 0.5f;
                     break;
                 }
             case AttackState.CloseRange:
                 {
                     _wave.transform.localScale = _spriteRenderer.transform.parent.localScale;
-                    _health -= 100;
+                    _health -= 10;
                     _currentAttackState = AttackState.Nothing;
                     _timerFinished = false;
                     _attackCount = 0;
-                    _timer = 2.0f;
+                    _timer = 0.5f;
                     break;
                 }
             //case AttackState.Dash:
@@ -357,7 +414,7 @@ public class BossHandler : EnemyController
                     {
                         _throwSwords[i].transform.position = transform.position;
                     }
-                    _timer = 2.0f;
+                    _timer = 0.5f;
                     break;
                 }
         }
@@ -491,43 +548,95 @@ public class BossHandler : EnemyController
 
     private void Jump()
     {
+        // Old func
+        //if (_timerFinished) { return; }
+        //if (_timer <= 4.0f)
+        //{
+        //    UnityEngine.Color color = _spriteRenderer.color;
+        //    if (color.a <= 0.5)
+        //    {
+        //        color.a += 0.0005f;
+        //    }
+        //    _spriteRenderer.color = color;
+        //}
+        //if (_timer <= 0.0f)
+        //{
+        //    StartCoroutine(Wait(1.0f));
+        //    _timerFinished = true;
+        //}
+        //else
+        //{
+        //    // zero delay follow player
+        //    Vector2 newPos = Vector3.MoveTowards(transform.position, _targetAttacking.transform.position, _followPlayerSpeed * Time.deltaTime);
+        //    transform.position = newPos;
+        //    //StartCoroutine(Wait(0.5f));
+        //    _timer -= Time.deltaTime;
+        //}
+
+        // new func
         if (_timerFinished) { return; }
         if (_timer <= 4.0f)
         {
-            Color color = _spriteRenderer.color;
+            UnityEngine.Color color = _jumpSR.color;
             if (color.a <= 0.5)
             {
                 color.a += 0.0005f;
             }
-            _spriteRenderer.color = color;
+            _jumpSR.color = color;
         }
         if (_timer <= 0.0f)
         {
-            StartCoroutine(Wait(1.0f));
+            _isImmuneToDamage = false;
+            StartCoroutine(JumpFinished(4.0f));
             _timerFinished = true;
         }
         else
         {
             // zero delay follow player
-            Vector2 newPos = Vector3.MoveTowards(transform.position, _targetAttacking.transform.position, _followPlayerSpeed * Time.deltaTime);
-            transform.position = newPos;
+            Vector2 newPos = Vector3.MoveTowards(_jumpSR.transform.position, _targetAttacking.transform.position, _followPlayerSpeed * Time.deltaTime);
+            _jumpSR.transform.position = newPos;
             //StartCoroutine(Wait(0.5f));
             _timer -= Time.deltaTime;
         }
     }
 
-    private void OnTriggerEnter2D(Collider2D collision)
-    {
-        if (_mController == null) { return; }
-        PlayerMovement_S collisionMovement = collision.GetComponent<PlayerMovement_S>();
-        if (collisionMovement && !_mController.CoolDown)
-        {
-            collisionMovement.TakeDamage(15);
-        }
-    }
+    //private void OnTriggerEnter2D(Collider2D collision)
+    //{
+    //    if (_mController == null) { return; }
+    //    PlayerMovement_S collisionMovement = collision.GetComponent<PlayerMovement_S>();
+    //    if (collisionMovement && !_mController.CoolDown)
+    //    {
+    //        collisionMovement.TakeDamage(15);
+    //    }
+    //}
 
     IEnumerator Wait(float time)
     {
+        yield return new WaitForSeconds(time);
+        AttackFinish();
+    }
+
+    IEnumerator JumpFinished(float time)
+    {
+        float attackRange = 3f;
+        if (Vector3.SqrMagnitude(_jumpSR.gameObject.transform.position - _targetAttacking.transform.position) < attackRange * attackRange)
+        {
+            Debug.Log("Player damaged");
+            if (!_mController.IsTakingDamage)
+            {
+                if (_mController is PlayerMovement_S playerM)
+                {
+                    playerM.Stunned(15, 2);
+                }
+                else
+                {
+                    _mController.TakeDamage(15);
+                }
+            }
+        }
+        _jumpSR.GetComponent<CircleCollider2D>().enabled = true;
+        //_jumpSR.GetComponent<CircleCollider2D>().isTrigger = false;
+        _jumpSR.color = new UnityEngine.Color(1f, 1f, 1f, 1f);
         yield return new WaitForSeconds(time);
         AttackFinish();
     }

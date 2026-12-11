@@ -55,6 +55,7 @@ public class BuddyController : MainController
             }
             else if (buddyState == BuddyState.Traveled)
             {
+                //Debug.Log("traveling to location " + traveledLocation + "\ncurrent location " + gameObject.transform.position);
                 agent.SetDestination(traveledLocation);
             }
             else if (buddyState == BuddyState.Attackable)
@@ -87,52 +88,51 @@ public class BuddyController : MainController
         if (buddyState == BuddyState.Traveled && hasArrived)
         {
             buddyState = BuddyState.Attackable;
+            Debug.Log("Buddy is now attacking");
         }
     }
 
     public void AttackEnemy(GameObject enemy)
     {
-        if (hasArrived)
+        if (bulletTimer <= 0)
         {
-            if (bulletTimer <= 0)
+            CircleCollider2D col = enemy.GetComponent<CircleCollider2D>();
+            Vector2 closestPoint = col.ClosestPoint(transform.position);
+            float dist = Vector2.Distance(transform.position, closestPoint);
+            Vector3 direction = ((Vector3)closestPoint - transform.position).normalized;
+            if (dist > maxRange) { return; }
+            float overshootDistance = 1f;
+            Vector3 shootLocation = (Vector3)closestPoint + direction * overshootDistance;
+            GameObject cloneBullet = Instantiate(bullet, transform.position, Quaternion.identity);
+            SpriteRenderer sr = cloneBullet.GetComponent<SpriteRenderer>();
+            cloneBullet.SetActive(true);
+            cloneBullet.transform.DOMove(shootLocation, 0.5f).OnComplete(() =>
             {
-                float dist = Vector2.Distance(transform.position, enemy.transform.position);
-                Vector3 direction = (enemy.transform.position - transform.position).normalized;
-                if (dist > maxRange) { return; }
-                float overshootDistance = 1f;
-                Vector3 shootLocation = enemy.transform.position + direction * overshootDistance;
-                GameObject cloneBullet = Instantiate(bullet, transform.position, Quaternion.identity);
-                SpriteRenderer sr = cloneBullet.GetComponent<SpriteRenderer>();
-                cloneBullet.SetActive(true);
-                cloneBullet.transform.DOMove(shootLocation, 0.5f).OnComplete(() =>
-                {
-                    Destroy(cloneBullet);
-                    //Destroy(sr);
-                    //BulletWait(3f, cloneBullet);
-                });
-                bulletTimer = 0.1f;
-                Debug.Log("attack valid enemy");
-            }
-            else
-            {
-                bulletTimer -= Time.deltaTime;
-            }
+                Destroy(cloneBullet);
+                //Destroy(sr);
+                //BulletWait(3f, cloneBullet);
+            });
+            bulletTimer = 0.1f;
+        }
+        else
+        {
+            bulletTimer -= Time.deltaTime;
         }
     }
 
     public void MoveToEnemy(GameObject enemy)
     {
         EnemyController enemyController = enemy.GetComponent<EnemyController>();
-        if (enemyController)
-        {
-            Vector3 enemyPos = enemy.transform.position;
-            float radius = enemyController.AttackRadius.radius;
-            Vector3 dir = (enemy.transform.position - transform.position).normalized;
-            Vector3 offset = new Vector3(0f, 1.7f, 0f);
-            Vector3 targetPos = transform.position + (dir * radius) + offset;
-            attackLocation = targetPos;
-            Debug.Log("Move to valid enemy");
-        }
+        EnemyController enemyControllerInParent = enemy.GetComponentInParent<EnemyController>();
+        float radius = 0;
+        if (enemyController) { radius = enemyController.AttackRadius.radius; }
+        else if (enemyControllerInParent) { radius = enemyControllerInParent.AttackRadius.radius; }
+        else { return; }
+        Vector3 enemyPos = enemy.transform.position;
+        Vector3 dir = (enemy.transform.position - transform.position).normalized;
+        Vector3 offset = new Vector3(0f, 1.7f, 0f);
+        Vector3 targetPos = transform.position + (dir * radius) + offset;
+        attackLocation = targetPos;
     }
 
     public override void TakeDamage(float damage)
