@@ -9,6 +9,7 @@ public class BuddyController : MainController
     [SerializeField] private float acceleration = 50f;
     [SerializeField] private CircleCollider2D buddyCollider;
     [SerializeField] private GameObject bullet;
+    [SerializeField] private SpriteRenderer buddySprite;
     private float bulletTimer = 0.1f;
 
     public float maxRange = 6f; // the acceptable distance the player can be in
@@ -22,6 +23,10 @@ public class BuddyController : MainController
 
     public Vector3 TraveledLocation { set { traveledLocation = value; } }
     public Vector3 AttackLocation { set { attackLocation = value; } }
+
+    public Canvas ReviveCanvas;
+
+    public float SetGetHealth { set { currentHealth = value; } get { return currentHealth; } }
 
     public enum BuddyState
     {
@@ -46,6 +51,7 @@ public class BuddyController : MainController
 
     void Update()
     {
+        if (currentHealth <= 0) { return; }
         if (player != null && agent.isOnNavMesh)
         {
             if (buddyState == BuddyState.OnPlayer)
@@ -68,6 +74,8 @@ public class BuddyController : MainController
     void FixedUpdate()
     {
         base.Update();
+        if (currentHealth <= 0) { buddySprite.color = new Color(0.5f,0.5f,0.5f,1f); rb.linearVelocity = Vector2.zero; return; }
+        else { ReviveCanvas.enabled = false; buddySprite.color = new Color(1f, 1f, 1f, 1f); }
         agent.nextPosition = rb.position; // keep agent in sync with the real body
         Vector2 desired = agent.desiredVelocity;
         if (!agent.pathPending && agent.hasPath && agent.remainingDistance <= Mathf.Max(agent.stoppingDistance, 0.1f))

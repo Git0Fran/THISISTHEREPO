@@ -272,6 +272,14 @@ public class PlayerMovement_S : MainController
         }
     }
 
+    public void ReviveBuddy(InputAction.CallbackContext context)
+    {
+        if (buddy && !isStunned && buddy.ReviveCanvas.enabled == true)
+        {
+            buddy.SetGetHealth = 10;
+        }
+    }
+
     public void Slash(InputAction.CallbackContext context)
     {
         if (canFire && !isStunned)

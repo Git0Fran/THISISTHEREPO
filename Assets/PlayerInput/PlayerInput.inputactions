@@ -75,6 +75,16 @@
                     "interactions": "",
                     "initialStateCheck": false,
                     "priority": 0
+                },
+                {
+                    "name": "ReviveBuddy",
+                    "type": "Button",
+                    "id": "f0568781-757c-4855-be78-16a5cc53b478",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
                 }
             ],
             "bindings": [
@@ -279,7 +289,7 @@
                 {
                     "name": "",
                     "id": "41e0a15a-f31f-4667-977e-ec2e25b2b3bb",
-                    "path": "<Keyboard>/e",
+                    "path": "<Keyboard>/shift",
                     "interactions": "",
                     "processors": "",
                     "groups": ";Keyboard&Mouse",
@@ -317,6 +327,17 @@
                     "processors": "",
                     "groups": "",
                     "action": "CallBuddy1",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "20e4e385-41eb-43b4-bfed-90c1df65f899",
+                    "path": "<Keyboard>/e",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "ReviveBuddy",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

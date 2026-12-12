@@ -40,6 +40,11 @@ public class InRangeOfBuddy : MonoBehaviour
                 buddyController.MoveToEnemy(collision.gameObject);
             }
         }
+        PlayerMovement_S playerController = collision.GetComponentInParent<PlayerMovement_S>();
+        if (playerController && buddyController.SetGetHealth <= 0)
+        {
+            buddyController.ReviveCanvas.enabled = true;
+        }
     }
 
     private void OnTriggerExit2D(Collider2D collision)
@@ -51,6 +56,11 @@ public class InRangeOfBuddy : MonoBehaviour
             {
                 buddyController.MoveToEnemy(collision.gameObject);
             }
+        }
+        PlayerMovement_S playerController = collision.GetComponentInParent<PlayerMovement_S>();
+        if (playerController)
+        {
+            buddyController.ReviveCanvas.enabled = false;
         }
     }
 }
