@@ -12,6 +12,8 @@ public class ArcherEnemy : EnemyController
     public List<Transform> waypoints;
     [SerializeField] private GameObject bullet;
 
+    private Animator animator;
+
     public float detectRadius = 20f;
     public float loseRadius = 20f;
     public float patrolSpeed = 1.5f;
@@ -27,6 +29,7 @@ public class ArcherEnemy : EnemyController
     State state = State.Patrol;
 
     NavMeshAgent agent;
+    private Rigidbody2D rb;
     List<Vector3> patrolPoints = new List<Vector3>();
     int index;
     float waitTimer;
@@ -36,12 +39,14 @@ public class ArcherEnemy : EnemyController
 
     private void Awake()
     {
-        base.Awake();
         agent = GetComponent<NavMeshAgent>();
         agent.obstacleAvoidanceType = ObstacleAvoidanceType.NoObstacleAvoidance;
         agent.updateRotation = false;
         agent.updateUpAxis = false;
         agent.speed = patrolSpeed;
+        animator = GetComponent<Animator>();
+        rb = GetComponent<Rigidbody2D>();
+        name = "Bug #1";
 
         //if (player == null)
         //{
@@ -66,13 +71,26 @@ public class ArcherEnemy : EnemyController
         GoToWaypoint();
     }
 
-
-
     //-------------------------------------------------------------------------
     void Update()
     {
         if (!agent.isOnNavMesh || died) return;
         base.Update();
+
+        if (_health <= 0) { return; }
+
+        Vector2 velocity = agent.velocity;
+        float speed = velocity.sqrMagnitude;
+
+        if (speed > 0)
+        {
+            animator.SetBool("IsMoving", true);
+        }
+        else
+        {
+            animator.SetBool("IsMoving", false);
+        }
+
         if (state == State.Patrol && player == null)
         {
             Patrol();
@@ -209,12 +227,13 @@ public class ArcherEnemy : EnemyController
     IEnumerator Wait(float time, GameObject gameObject)
     {
         yield return new WaitForSeconds(time);
+        died = true;
+        yield return new WaitForSeconds(Time.deltaTime);
         Destroy(gameObject);
     }
 
     protected override void Died()
     {
-        died = true;
         StartCoroutine(Wait(3f, gameObject));
     }
 }

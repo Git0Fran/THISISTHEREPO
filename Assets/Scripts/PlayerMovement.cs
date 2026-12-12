@@ -26,6 +26,12 @@ public class PlayerMovement_S : MainController
     [SerializeField] private TMP_Text healthDisplay;
     [SerializeField] private Slider staminaSlider;
 
+    [Header("Enemy UI")]
+    public Canvas enemyCanvas;
+    [SerializeField] private Slider enemyHealthSlider;
+    [SerializeField] private TMP_Text enemyName;
+
+
     [Header("Buddy")]
     [SerializeField] private BuddyController buddy;
 
@@ -74,6 +80,18 @@ public class PlayerMovement_S : MainController
         }
         base.Update();
         healthDisplay.text = $"{currentHealth}/{maxHealth}";
+        if (enemy && enemy.GetDied) { enemyCanvas.enabled = false; }
+        if (enemyCanvas.enabled == true)
+        {
+            enemyHealthSlider.minValue = 0;
+            enemyHealthSlider.maxValue = enemy.MaxHealth;
+            enemyHealthSlider.value = enemy.Health;
+            enemyName.text = enemy.name;
+        }
+        else
+        {
+            enemyCanvas.enabled = false;
+        }
     }
 
     void FixedUpdate()
@@ -246,7 +264,11 @@ public class PlayerMovement_S : MainController
             canFire = !canFire;
             attackTimer = .5f;
             // play animation here
-            if (inRange) { enemy.TakeDamage(atk); }
+            if (inRange) 
+            {
+                enemy.TakeDamage(atk);
+                if (!enemyCanvas.enabled) { enemyCanvas.enabled = true; }
+            }
         }
     }
 

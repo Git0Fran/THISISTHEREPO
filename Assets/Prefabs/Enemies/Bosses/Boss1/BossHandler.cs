@@ -46,6 +46,7 @@ public class BossHandler : EnemyController
 
     [Header("Thorw Attack")]
     [SerializeField] private List<GameObject> _throwSwords;
+    private List<Animator> _animators = new List<Animator>();
     private List<bool> _throwSwordCanDamage;
     [SerializeField] private PolygonCollider2D _areaInsideSwords;
     List<Vector2> _points = new List<Vector2>();
@@ -83,12 +84,17 @@ public class BossHandler : EnemyController
 
     public void Awake()
     {
-        base.Awake();
         //Start up
         _thisCollider = GetComponent<BoxCollider2D>();
         _jumpSpriteCollider = _jumpSR.gameObject.GetComponent<CircleCollider2D>();
         _currentbossphase = _maxHealth;
         _isImmuneToDamage = true;
+        name = "Moon #1";
+
+        for (int i = 0; i < _throwSwords.Count; i++)
+        {
+            _animators.Add(_throwSwords[i].GetComponent<Animator>());
+        }
 
         AttackStateStartFunc = new Dictionary<AttackState, Action>{
     { AttackState.Jump, () =>
@@ -170,7 +176,7 @@ public class BossHandler : EnemyController
         {
             _targetAttacking = null;
             return;
-        }  
+        }
         DisableAll();
         float radius = _wave.transform.localScale.x * 0.5f;
         float distSq = Vector3.SqrMagnitude(_wave.transform.position - _targetAttacking.transform.position);
@@ -312,7 +318,7 @@ public class BossHandler : EnemyController
             Vector2 closestPoint = _collider.ClosestPoint(_targetAttacking.transform.position);
             float dist = Vector2.Distance(_targetAttacking.transform.position, closestPoint);
 
-            if (dist < 5.0f)
+            if (dist < 3.0f)
             {
                 _currentAttackState = AttackState.CloseRange;
                 AttackStateStartFunc[(AttackState)1]();
@@ -369,7 +375,6 @@ public class BossHandler : EnemyController
                     //_thisCollider.isTrigger = false;
 
                     // new func
-                    _healthCanvas.enabled = true;
                     _jumpSpriteCollider.enabled = true;
                     _jumpSR.GetComponent<CircleCollider2D>().enabled = false;
                     _spriteRenderer.GetComponent<CircleCollider2D>().enabled = true;
@@ -484,8 +489,10 @@ public class BossHandler : EnemyController
             {
                 randomPos = Vector3.Lerp(_targetAttacking.transform.position, transform.position, UnityEngine.Random.Range(0f, 0.5f));
             }
+            _animators[_attackCount].SetBool("IsMoving", true);
             _throwSwords[_attackCount].transform.DOMove(randomPos, 0.5f).OnComplete(() =>
             {
+                _animators[_attackCount].SetBool("IsMoving", false);
                 _attackCount++;
             });
             _timer = 1.0f;

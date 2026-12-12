@@ -179,7 +179,7 @@ GameObject:
   - component: {fileID: 4471254632078621828}
   - component: {fileID: 5269402608788813765}
   - component: {fileID: 8681031975289844776}
-  - component: {fileID: 2394685847252307766}
+  - component: {fileID: 255397510369055755}
   m_Layer: 12
   m_Name: RadisuOfAttack
   m_TagString: Untagged
@@ -312,7 +312,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   buddyController: {fileID: 3177045981612835111}
   trigger: {fileID: 5269402608788813765}
---- !u!50 &2394685847252307766
+--- !u!50 &255397510369055755
 Rigidbody2D:
   serializedVersion: 5
   m_ObjectHideFlags: 0
@@ -351,7 +351,7 @@ GameObject:
   - component: {fileID: 3888299491867928127}
   - component: {fileID: 3412771338702147075}
   - component: {fileID: 4107204405551881029}
-  - component: {fileID: 7445583478192532917}
+  - component: {fileID: 5436925201680578044}
   m_Layer: 0
   m_Name: Bullet
   m_TagString: Untagged
@@ -483,7 +483,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BulletDamageBuddy
   _damage: 1
---- !u!50 &7445583478192532917
+--- !u!50 &5436925201680578044
 Rigidbody2D:
   serializedVersion: 5
   m_ObjectHideFlags: 0
@@ -790,6 +790,8 @@ GameObject:
   - component: {fileID: 5743393864002650533}
   - component: {fileID: 1184037812284481707}
   - component: {fileID: 1719051791356545303}
+  - component: {fileID: 7301452506931832249}
+  - component: {fileID: 7377720986459757764}
   m_Layer: 10
   m_Name: Buddy
   m_TagString: Untagged
@@ -900,7 +902,7 @@ FixedJoint2D:
   m_Enabled: 1
   serializedVersion: 4
   m_EnableCollision: 0
-  m_ConnectedRigidBody: {fileID: 2394685847252307766}
+  m_ConnectedRigidBody: {fileID: 0}
   m_BreakForce: Infinity
   m_BreakTorque: Infinity
   m_BreakAction: 3
@@ -909,3 +911,68 @@ FixedJoint2D:
   m_ConnectedAnchor: {x: 0, y: 0}
   m_DampingRatio: 0
   m_Frequency: 0
+--- !u!255 &7301452506931832249
+FixedJoint2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8469718203825686283}
+  m_Enabled: 1
+  serializedVersion: 4
+  m_EnableCollision: 0
+  m_ConnectedRigidBody: {fileID: 255397510369055755}
+  m_BreakForce: Infinity
+  m_BreakTorque: Infinity
+  m_BreakAction: 3
+  m_AutoConfigureConnectedAnchor: 1
+  m_Anchor: {x: 0, y: 0}
+  m_ConnectedAnchor: {x: 0, y: 0}
+  m_DampingRatio: 0
+  m_Frequency: 0
+--- !u!61 &7377720986459757764
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8469718203825686283}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 16384
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 16383
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 1, y: 1}
+  m_EdgeRadius: 0

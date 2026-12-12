@@ -2026,6 +2026,9 @@ MonoBehaviour:
   spriteRenderer: {fileID: 7540248001304353523}
   healthDisplay: {fileID: 740661576086729982}
   staminaSlider: {fileID: 3071238383088522349}
+  enemyCanvas: {fileID: 6725146795687189457}
+  enemyHealthSlider: {fileID: 8339018282224579132}
+  enemyName: {fileID: 3117207034558970155}
   buddy: {fileID: 0}
   atk: 10
   slashWave: {fileID: 4870571215097601867}

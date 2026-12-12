@@ -97,8 +97,19 @@ public class BuddyController : MainController
         if (bulletTimer <= 0)
         {
             CircleCollider2D col = enemy.GetComponent<CircleCollider2D>();
-            CircleCollider2D boxCol = enemy.GetComponent<CircleCollider2D>();
-            Vector2 closestPoint = col.ClosestPoint(transform.position);
+            Vector2 closestPoint = new Vector2(0,0);
+            if (col)
+            {
+                closestPoint = col.ClosestPoint(transform.position);
+            }
+            else
+            {
+                BoxCollider2D boxCol = enemy.GetComponent<BoxCollider2D>();
+                if (boxCol)
+                {
+                    closestPoint = boxCol.ClosestPoint(transform.position);
+                }
+            }
             float dist = Vector2.Distance(transform.position, closestPoint);
             Vector3 direction = ((Vector3)closestPoint - transform.position).normalized;
             if (dist > maxRange) { return; }

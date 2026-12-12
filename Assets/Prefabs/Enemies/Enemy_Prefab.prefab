@@ -338,7 +338,7 @@ GameObject:
   - component: {fileID: 622034656537310432}
   - component: {fileID: 4143202346895237811}
   m_Layer: 3
-  m_Name: EnemyArt_Placeholder
+  m_Name: EnemyArt
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -408,7 +408,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
+  m_Sprite: {fileID: -124383320940823539, guid: b4ebfac8d1b2da7459150b30374d7b3a, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -703,6 +703,7 @@ GameObject:
   - component: {fileID: 6055715213347056607}
   - component: {fileID: 6551692895967947313}
   - component: {fileID: 8608958150324960205}
+  - component: {fileID: 3745921709027814337}
   m_Layer: 6
   m_Name: Enemy_Prefab
   m_TagString: Untagged
@@ -773,9 +774,6 @@ MonoBehaviour:
   _takingDamage: 0
   _isImmuneToDamage: 0
   attackRadius: {fileID: 2389148006996233396}
-  _healthSlider: {fileID: 0}
-  _healthCanvas: {fileID: 0}
-  _nameDisplay: {fileID: 0}
   player: {fileID: 0}
   waypoints:
   - {fileID: 5096113402448757258}
@@ -825,7 +823,7 @@ BoxCollider2D:
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 4294967295
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 1024
@@ -858,6 +856,28 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 2}
   m_EdgeRadius: 0
+--- !u!95 &3745921709027814337
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6387095800884803911}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: cc53a968f4de1a945933b176b2bc8bf0, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &7295389128374828668
 GameObject:
   m_ObjectHideFlags: 0

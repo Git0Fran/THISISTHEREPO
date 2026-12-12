@@ -5,13 +5,7 @@ using System.Collections;
 public class SlashDamage : MonoBehaviour
 {
     [SerializeField] private PlayerMovement_S _player;
-    private BoxCollider2D _thisCollider;
     private float _timer = 5.0f;
-
-    void Awake()
-    {
-        _thisCollider = GetComponent<BoxCollider2D>();
-    }
 
     void Update()
     {
@@ -30,6 +24,8 @@ public class SlashDamage : MonoBehaviour
         EnemyController enemyController = collision.GetComponentInParent<EnemyController>();
         if (enemyController)
         {
+            if (_player.enemyCanvas.enabled == false) { _player.enemyCanvas.enabled = true; }
+            _player.Enemy = enemyController;
             enemyController.TakeDamage(_player.atk);
             Destroy(gameObject);
         }
