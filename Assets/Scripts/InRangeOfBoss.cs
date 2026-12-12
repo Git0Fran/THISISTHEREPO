@@ -1,40 +1,51 @@
+using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 
 public class InRangeOfBoss : MonoBehaviour
 {
     [SerializeField] private BossHandler bossController;
-    private MainController currentTarget = null;
+    private PlayerMovement_S currentPlayer = null;
+    private BuddyController currentBuddy = null;
 
     private void Update()
     {
-        if (currentTarget != null)
+        if (currentPlayer != null)
         {
-            bossController.SetTargetAttacking = currentTarget.gameObject;
+            bossController.SetTargetAttacking = currentPlayer.gameObject;
         }
         else
         {
             bossController.SetTargetAttacking = null;
+        }
+        if (currentBuddy != null)
+        {
+            bossController.buddyController = currentBuddy;
         }
     }
 
     private void OnTriggerStay2D(Collider2D collision)
     {
         MainController targetLookingAt = collision.gameObject.GetComponentInParent<MainController>();
-        if (currentTarget == null)
+        if (currentPlayer == null)
         {
             PlayerMovement_S pc = collision.gameObject.GetComponentInParent<PlayerMovement_S>();
+            BuddyController bc = collision.gameObject.GetComponentInParent<BuddyController>();
             if (pc)
             {
-                currentTarget = targetLookingAt;
+                currentPlayer = pc;
+            }
+            if (bc)
+            {
+                currentBuddy = bc;
             }
         }
     }
 
     private void OnTriggerExit2D(Collider2D collision)
     {
-        if (currentTarget == collision.gameObject.GetComponentInParent<MainController>())
+        if (currentPlayer == collision.gameObject.GetComponentInParent<MainController>())
         {
-            currentTarget = null;
+            currentPlayer = null;
         }
     }
 }

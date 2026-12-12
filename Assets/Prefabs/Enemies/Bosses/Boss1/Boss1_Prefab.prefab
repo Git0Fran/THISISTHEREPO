@@ -442,6 +442,7 @@ MonoBehaviour:
   - {fileID: 5970133389553577118}
   _areaInsideSwords: {fileID: 2587991481079018944}
   _lr: {fileID: 3016510021817826553}
+  buddyController: {fileID: 0}
 --- !u!50 &6915131454649751136
 Rigidbody2D:
   serializedVersion: 5
@@ -1424,7 +1425,9 @@ GameObject:
   m_Component:
   - component: {fileID: 7059929901845951548}
   - component: {fileID: 8161161785227962003}
-  m_Layer: 0
+  - component: {fileID: 516596276852407578}
+  - component: {fileID: 3723161683822296381}
+  m_Layer: 14
   m_Name: Wave
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1506,3 +1509,51 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!58 &516596276852407578
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7252169067979355304}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 1032
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 31735
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_Radius: 0.56
+--- !u!114 &3723161683822296381
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7252169067979355304}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 390fdc4e28fb9ce46800f26a77f135c4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'

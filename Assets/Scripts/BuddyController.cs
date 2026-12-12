@@ -97,6 +97,7 @@ public class BuddyController : MainController
         if (bulletTimer <= 0)
         {
             CircleCollider2D col = enemy.GetComponent<CircleCollider2D>();
+            CircleCollider2D boxCol = enemy.GetComponent<CircleCollider2D>();
             Vector2 closestPoint = col.ClosestPoint(transform.position);
             float dist = Vector2.Distance(transform.position, closestPoint);
             Vector3 direction = ((Vector3)closestPoint - transform.position).normalized;
@@ -138,7 +139,7 @@ public class BuddyController : MainController
     public override void TakeDamage(float damage)
     {
         base.TakeDamage(damage);
-        Wait(1);
+        StartCoroutine(Wait(1));
     }
 
     IEnumerator BulletWait(float time, GameObject gameObject)

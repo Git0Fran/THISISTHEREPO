@@ -54,6 +54,8 @@ public class BossHandler : EnemyController
     private bool _swordThrowComplete = false;
     private float _radiusOfTarget = 3f;
 
+    public BuddyController buddyController = null;
+
     enum AttackState
     {
         Nothing = 0,
@@ -108,7 +110,6 @@ public class BossHandler : EnemyController
             _jumpSR.color = new UnityEngine.Color(_spriteRenderer.color.r, _spriteRenderer.color.g, _spriteRenderer.color.b, 0.0f);
             _jumpSpriteCollider.enabled = false;
             _collider.enabled = false;
-            _healthCanvas.enabled = false;
             _spriteRenderer.enabled = false;
             Debug.Log("Boss cannot take damage now");
             _timer = 5.0f;
@@ -165,6 +166,11 @@ public class BossHandler : EnemyController
         MainController mainController = _targetAttacking.GetComponent<MainController>();
         if (!mainController) { return; }
         else { _mController = mainController; }
+        if (_mController is not PlayerMovement_S playermovement)
+        {
+            _targetAttacking = null;
+            return;
+        }  
         DisableAll();
         float radius = _wave.transform.localScale.x * 0.5f;
         float distSq = Vector3.SqrMagnitude(_wave.transform.position - _targetAttacking.transform.position);
@@ -186,27 +192,27 @@ public class BossHandler : EnemyController
             case AttackState.Wave:
                 WaveAttack();
 
-                if (distSq < radius * radius)
-                {
-                    if (!_mController.CoolDown) { _mController.TakeDamage(15); }
-                }
+                //if (distSq < radius * radius)
+                //{ 
+                //    if (!_mController.CoolDown) { _mController.TakeDamage(15); }
+                //}
                 break;
             case AttackState.CloseRange:
                 CloseRange();
-                if (distSq < radius * radius)
-                {
-                    if (!_mController.IsTakingDamage)
-                    {
-                        if (_mController is PlayerMovement_S playerM)
-                        {
-                            playerM.Stunned(15, 2);
-                        }
-                        else
-                        {
-                            _mController.TakeDamage(15);
-                        }
-                    }
-                }
+                //if (distSq < radius * radius)
+                //{
+                //    if (!_mController.IsTakingDamage)
+                //    {
+                //        if (_mController is PlayerMovement_S playerM)
+                //        {
+                //            playerM.Stunned(15, 2);
+                //        }
+                //        else
+                //        {
+                //            _mController.TakeDamage(15);
+                //        }
+                //    }
+                //}
                 break;
             case AttackState.Throw:
                 ThrowAttack();
@@ -297,7 +303,6 @@ public class BossHandler : EnemyController
             }
             if (_bossAttackCount >= 3)
             {
-                Debug.Log("Jump will launch");
                 _currentAttackState = AttackState.Jump;
                 AttackStateStartFunc[(AttackState)2]();
                 _bossAttackCount = 0;
@@ -307,7 +312,7 @@ public class BossHandler : EnemyController
             Vector2 closestPoint = _collider.ClosestPoint(_targetAttacking.transform.position);
             float dist = Vector2.Distance(_targetAttacking.transform.position, closestPoint);
 
-            if (dist < 10.0f)
+            if (dist < 5.0f)
             {
                 _currentAttackState = AttackState.CloseRange;
                 AttackStateStartFunc[(AttackState)1]();
@@ -460,7 +465,17 @@ public class BossHandler : EnemyController
             {
                 _points.Add(_throwSwords[i].transform.position);
             }
-            _areaInsideSwords.points = _points.ToArray();
+
+            List<Vector2> localPoints = new List<Vector2>();
+
+            foreach (Vector2 worldPoint in _points)
+            {
+                localPoints.Add(
+                    _areaInsideSwords.transform.InverseTransformPoint(worldPoint)
+                );
+            }
+
+            _areaInsideSwords.points = localPoints.ToArray();
         }
         if (_timer <= 0.0f)
         {

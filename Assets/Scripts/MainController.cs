@@ -32,6 +32,7 @@ public class MainController : MonoBehaviour
 
     public virtual void TakeDamage(float damage)
     {
+        if (cooldown == true) { return; }
         float finalDamage = damage - defense;
         if (finalDamage <= 0) { return; }
         if (currentHealth <= finalDamage) { currentHealth = 0; Died(); }

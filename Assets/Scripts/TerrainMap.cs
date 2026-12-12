@@ -34,6 +34,7 @@ public class TerrainMap : MonoBehaviour
         if (map == null) Refresh();
     }
 
+
     public void Refresh()
     {
         if (ids == null || ids.Length != width * height)

@@ -179,6 +179,7 @@ GameObject:
   - component: {fileID: 4471254632078621828}
   - component: {fileID: 5269402608788813765}
   - component: {fileID: 8681031975289844776}
+  - component: {fileID: 2394685847252307766}
   m_Layer: 12
   m_Name: RadisuOfAttack
   m_TagString: Untagged
@@ -274,10 +275,10 @@ CircleCollider2D:
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 8192
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 2112
+    m_Bits: 8191
   m_LayerOverridePriority: 0
   m_ForceSendLayers:
     serializedVersion: 2
@@ -311,6 +312,33 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   buddyController: {fileID: 3177045981612835111}
   trigger: {fileID: 5269402608788813765}
+--- !u!50 &2394685847252307766
+Rigidbody2D:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6250908988812254734}
+  m_BodyType: 1
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_GravityScale: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 4
 --- !u!1 &6835691056681123791
 GameObject:
   m_ObjectHideFlags: 0
@@ -323,6 +351,7 @@ GameObject:
   - component: {fileID: 3888299491867928127}
   - component: {fileID: 3412771338702147075}
   - component: {fileID: 4107204405551881029}
+  - component: {fileID: 7445583478192532917}
   m_Layer: 0
   m_Name: Bullet
   m_TagString: Untagged
@@ -418,7 +447,7 @@ CircleCollider2D:
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
-    m_Bits: 64
+    m_Bits: 4294967295
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 8127
@@ -454,6 +483,33 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BulletDamageBuddy
   _damage: 1
+--- !u!50 &7445583478192532917
+Rigidbody2D:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6835691056681123791}
+  m_BodyType: 0
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_GravityScale: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 4
 --- !u!1 &7363722497042759928
 GameObject:
   m_ObjectHideFlags: 0
@@ -733,6 +789,7 @@ GameObject:
   - component: {fileID: 3177045981612835111}
   - component: {fileID: 5743393864002650533}
   - component: {fileID: 1184037812284481707}
+  - component: {fileID: 1719051791356545303}
   m_Layer: 10
   m_Name: Buddy
   m_TagString: Untagged
@@ -833,3 +890,22 @@ NavMeshAgent:
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
+--- !u!255 &1719051791356545303
+FixedJoint2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8469718203825686283}
+  m_Enabled: 1
+  serializedVersion: 4
+  m_EnableCollision: 0
+  m_ConnectedRigidBody: {fileID: 2394685847252307766}
+  m_BreakForce: Infinity
+  m_BreakTorque: Infinity
+  m_BreakAction: 3
+  m_AutoConfigureConnectedAnchor: 1
+  m_Anchor: {x: 0, y: 0}
+  m_ConnectedAnchor: {x: 0, y: 0}
+  m_DampingRatio: 0
+  m_Frequency: 0
