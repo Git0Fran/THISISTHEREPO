@@ -12,6 +12,9 @@ using static UnityEditor.PlayerSettings;
 
 public class PlayerMovement_S : MainController
 {
+    // PAUSE GAME
+    public bool _isPaused = false;
+
     [Header("Movement")]
     [SerializeField] private float moveSpeed = 5f;
     private bool canMove = true;
@@ -56,7 +59,6 @@ public class PlayerMovement_S : MainController
     private bool parried = false;
     public bool InRange { set { inRange = value; } }
     public bool Parried { get { return parried; } }
-    public float atk = 10.0f;
     [SerializeField] private GameObject slashWave;
 
     [Header("Enemy Control")]
@@ -70,6 +72,8 @@ public class PlayerMovement_S : MainController
     {
         animator = GetComponent<Animator>();
         base.Start();
+        attack = 10.0f;
+        defense = 2.0f;
     }
 
     void Update()
@@ -96,6 +100,7 @@ public class PlayerMovement_S : MainController
 
     void FixedUpdate()
     {
+        if (_isPaused) { return; }
         if (isDashing && !isStunned)
         {
             if (Time.time >= dashEndTime)
@@ -266,10 +271,18 @@ public class PlayerMovement_S : MainController
             // play animation here
             if (inRange) 
             {
-                enemy.TakeDamage(atk);
+                enemy.TakeDamage(attack);
                 if (!enemyCanvas.enabled) { enemyCanvas.enabled = true; }
             }
         }
+    }
+
+    public void SetAllStats(float _attack, float _defense, float _stamina)
+    {
+        _isPaused = false;
+        attack = _attack;
+        defense = _defense;
+        maxStamina = _stamina;
     }
 
     public void ReviveBuddy(InputAction.CallbackContext context)

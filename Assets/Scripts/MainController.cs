@@ -12,11 +12,14 @@ public class MainController : MonoBehaviour
     [SerializeField] protected Slider healthSlider;
 
     [SerializeField] protected float defense = 0.0f;
+    public float Defense { get { return defense; } }
     [SerializeField] protected float attack = 0.0f;
+    public float Attack { get { return attack; } }
 
     [Header("Stamina")]
     [SerializeField] protected float maxStamina = 100.0f;
     [SerializeField] protected float currentStamina = 100.0f;
+    public float MaxStamina { get { return maxStamina; } }
     private float staminaTimer = 0.1f;
 
     protected Rigidbody2D rb;
