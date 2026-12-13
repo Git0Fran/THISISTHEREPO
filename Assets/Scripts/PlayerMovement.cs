@@ -20,8 +20,8 @@ public class PlayerMovement_S : MainController
     private bool canMove = true;
 
     [Header("Dash")]
-    [SerializeField] private float dashSpeed = 15f;
-    [SerializeField] private float dashDuration = 0.15f;
+    [SerializeField] private float dashSpeed = 30f;
+    [SerializeField] private float dashDuration = 0.5f;
     [SerializeField] private float dashCooldown = 0.5f;
     [SerializeField] private SpriteRenderer spriteRenderer;
 
@@ -53,6 +53,12 @@ public class PlayerMovement_S : MainController
 
     public bool IsStunned { get { return isStunned; } }
 
+    [Header("Stamina")]
+    [SerializeField] private float maxStamina = 100.0f;
+    [SerializeField] private float currentStamina = 100.0f;
+    public float MaxStamina { get { return maxStamina; } }
+    private float staminaTimer = 0.1f;
+
     [Header("Attack")]
     private bool canFire = false;
     private bool inRange = false;
@@ -74,6 +80,9 @@ public class PlayerMovement_S : MainController
         base.Start();
         attack = 10.0f;
         defense = 2.0f;
+        staminaSlider.value = maxStamina;
+        staminaSlider.minValue = 0;
+        staminaSlider.maxValue = maxStamina;
     }
 
     void Update()
@@ -83,6 +92,16 @@ public class PlayerMovement_S : MainController
             StunnedSpriteAnim();
         }
         base.Update();
+        if (currentStamina < maxStamina && staminaTimer <= 0)
+        {
+            currentStamina++;
+            staminaTimer = 0.1f;
+        }
+        else if (staminaTimer > 0)
+        {
+            staminaTimer -= Time.deltaTime;
+        }
+        staminaSlider.value = currentStamina;
         healthDisplay.text = $"{currentHealth}/{maxHealth}";
         if (enemy && enemy.GetDied) { enemyCanvas.enabled = false; }
         if (enemyCanvas.enabled == true)
@@ -231,16 +250,20 @@ public class PlayerMovement_S : MainController
 
     public void Move(InputAction.CallbackContext context)
     {
-        animator.SetBool("isWalking", true);
-
-        if (context.canceled) { animator.SetBool("isWalking", false); }
         moveInput = context.ReadValue<Vector2>();
+
+        animator.SetBool("isWalking", moveInput != Vector2.zero);
+
         animator.SetFloat("InputX", moveInput.x);
         animator.SetFloat("InputY", moveInput.y);
 
+        // Only update the last facing direction while moving
         if (moveInput != Vector2.zero)
         {
             lastDirection = moveInput.normalized;
+
+            animator.SetFloat("LatestInputX", lastDirection.x);
+            animator.SetFloat("LatestInputY", lastDirection.y);
         }
     }
 
@@ -253,8 +276,11 @@ public class PlayerMovement_S : MainController
         // Block the dash if we're already dashing, or the cooldown hasn't finished
         if (isDashing || Time.time < nextDashTime) return;
 
+        if (currentStamina < 10f) { return; }
+
         // if the player is pressing a direction, use it; otherwise use the last direction they faced.
         // (condition ? valueIfTrue : valueIfFalse is a one-line if/else)
+        currentStamina -= 10f;
         dashDirection = moveInput != Vector2.zero ? moveInput.normalized : lastDirection;
         animator.SetBool("IsDashing", true);
         isDashing = true;
@@ -266,16 +292,24 @@ public class PlayerMovement_S : MainController
     {
         if (canFire && !isStunned)
         {
+            if (currentStamina < 10f) { return; }
+            currentStamina -= 10f;
+            Debug.Log(moveInput.x);
             // set can fire to false and wait the attack timer
             canFire = !canFire;
-            attackTimer = .5f;
+            attackTimer = 1.0f;
             animator.SetBool("IsAttacking", true);
             // play animation here
-            if (inRange) 
+            System.Action enemyTakeDamage = () =>
             {
-                enemy.TakeDamage(attack);
-                if (!enemyCanvas.enabled) { enemyCanvas.enabled = true; }
-            }
+                if (inRange)
+                {
+                    enemy.TakeDamage(attack);
+                    if (!enemyCanvas.enabled) { enemyCanvas.enabled = true; }
+                    Debug.Log("hit enemy");
+                }
+            };
+            StartCoroutine(Wait(0.5f, enemyTakeDamage));
         }
     }
 
@@ -299,6 +333,8 @@ public class PlayerMovement_S : MainController
     {
         if (canFire && !isStunned)
         {
+            if (currentStamina < 15f) { return; }
+            currentStamina -= 15f;
             // set can fire to false and wait the attack timer
             canFire = !canFire;
             attackTimer = .5f;
@@ -314,7 +350,7 @@ public class PlayerMovement_S : MainController
 
     public void Parry(InputAction.CallbackContext context)
     {
-        if (canFire)
+        if (canFire && !isStunned)
         {
             // set can fire to false and wait the attack timer
             canFire = !canFire;

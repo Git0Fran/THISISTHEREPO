@@ -9,7 +9,6 @@ public class BulletDamageBuddy : MonoBehaviour
     private void OnTriggerEnter2D(Collider2D collision)
     {
         EnemyController enemyController = collision.GetComponentInParent<EnemyController>();
-        Debug.Log(enemyController);
         if (enemyController && !enemyController._takingDamage)
         {
             enemyController.TakeDamage(_damage);

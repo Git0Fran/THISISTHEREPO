@@ -16,12 +16,6 @@ public class MainController : MonoBehaviour
     [SerializeField] protected float attack = 0.0f;
     public float Attack { get { return attack; } }
 
-    [Header("Stamina")]
-    [SerializeField] protected float maxStamina = 100.0f;
-    [SerializeField] protected float currentStamina = 100.0f;
-    public float MaxStamina { get { return maxStamina; } }
-    private float staminaTimer = 0.1f;
-
     protected Rigidbody2D rb;
     protected bool cooldown = false;
     public bool CoolDown { get { return cooldown; } }
@@ -56,13 +50,5 @@ public class MainController : MonoBehaviour
     protected void Update()
     {
         healthSlider.value = currentHealth;
-        if (currentStamina < maxStamina && staminaTimer <= 0)
-        {
-            currentStamina++;
-        }
-        else if (staminaTimer > 0)
-        {
-            staminaTimer += Time.deltaTime;
-        }
     }
 }

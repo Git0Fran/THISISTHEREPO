@@ -299,7 +299,7 @@ MonoBehaviour:
     CustomLookAtTarget: 0
   Lens:
     FieldOfView: 60
-    OrthographicSize: 15
+    OrthographicSize: 10
     NearClipPlane: 0.3
     FarClipPlane: 1000
     Dutch: 0
@@ -511,7 +511,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6387095800884803911, guid: fca9ef30dc392c74eb9db60afd1ef304, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8608958150324960205, guid: fca9ef30dc392c74eb9db60afd1ef304, type: 3}
       propertyPath: m_IncludeLayers.m_Bits
@@ -610,6 +610,14 @@ PrefabInstance:
       propertyPath: m_Value
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 2650661238851319804, guid: 19c0a10d720d2654297574c1d85be84f, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2650661238851319804, guid: 19c0a10d720d2654297574c1d85be84f, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3496029432754117478, guid: 19c0a10d720d2654297574c1d85be84f, type: 3}
       propertyPath: buddy
       value: 
@@ -640,7 +648,7 @@ PrefabInstance:
       objectReference: {fileID: 1940965598}
     - target: {fileID: 5048091657437600334, guid: 19c0a10d720d2654297574c1d85be84f, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 632446.25
+      value: 1032590.4
       objectReference: {fileID: 0}
     - target: {fileID: 5435554045601446055, guid: 19c0a10d720d2654297574c1d85be84f, type: 3}
       propertyPath: m_AnchorMax.x
@@ -734,6 +742,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player_Prefab
       objectReference: {fileID: 0}
+    - target: {fileID: 7961632139488861615, guid: 19c0a10d720d2654297574c1d85be84f, type: 3}
+      propertyPath: m_Actions
+      value: 
+      objectReference: {fileID: -944628639613478452, guid: 09c1bd119a132b145a0b3659555a62a3, type: 3}
     - target: {fileID: 8195771159464049396, guid: 19c0a10d720d2654297574c1d85be84f, type: 3}
       propertyPath: m_SizeDelta.x
       value: 0
@@ -1090,7 +1102,7 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 15
+  orthographic size: 10
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -1296,7 +1308,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2521514934132777719, guid: ff95131c1b9713d48a6bb9a92a5f0c1b, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5071861817867511418, guid: ff95131c1b9713d48a6bb9a92a5f0c1b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1422,6 +1434,10 @@ PrefabInstance:
     - target: {fileID: 5660163670664781484, guid: 9253f032992e032409d58a2944156a5f, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7377720986459757764, guid: 9253f032992e032409d58a2944156a5f, type: 3}
+      propertyPath: m_ExcludeLayers.m_Bits
+      value: 14335
       objectReference: {fileID: 0}
     - target: {fileID: 8469718203825686283, guid: 9253f032992e032409d58a2944156a5f, type: 3}
       propertyPath: m_Name

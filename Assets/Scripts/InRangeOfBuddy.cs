@@ -28,7 +28,6 @@ public class InRangeOfBuddy : MonoBehaviour
     {
         if (buddyController.buddyState == BuddyController.BuddyState.Attackable)
         {
-            Debug.Log("colliding with " + collision);
             EnemyController enemyController = collision.GetComponentInParent<EnemyController>();
             //Debug.Log("Current Enemy: " + currentEnemy);
             //Debug.Log("Enemy Controller: " + enemyController);

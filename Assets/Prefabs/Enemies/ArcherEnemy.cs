@@ -20,9 +20,9 @@ public class ArcherEnemy : EnemyController
     public float chaseSpeed = 3.5f;
     public float waitAtWaypoint = 1.5f;
     public float minRange = 3f;
-    public float maxRange = 6f; // the acceptable distance the player can be in
+    public float maxRange = 10f; // the acceptable distance the player can be in
     float stopDistance = 5f; // change according to how far you want the enemy to be against the player
-    private float attackTimer = 1.0f;
+    private float attackTimer = 3.0f;
     private float bulletTimer = 1.0f;
 
     enum State { Patrol, Chase, Attack }
@@ -147,7 +147,7 @@ public class ArcherEnemy : EnemyController
                         // perfect range
                         AttackPlayer();
                     }
-                    attackTimer = 1.0f;
+                    attackTimer = 3.0f;
                 }
                 else
                 {
@@ -210,7 +210,7 @@ public class ArcherEnemy : EnemyController
             GameObject cloneBullet = Instantiate(bullet, transform.position, Quaternion.identity);
             MeshRenderer sr = cloneBullet.GetComponent<MeshRenderer>();
             cloneBullet.SetActive(true);
-            cloneBullet.transform.DOMove(shootLocation, 0.5f).OnComplete(() =>
+            cloneBullet.transform.DOMove(shootLocation, 0.7f).OnComplete(() =>
             {
                 Destroy(cloneBullet);
                 //Destroy(sr);

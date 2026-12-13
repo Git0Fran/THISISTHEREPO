@@ -18,6 +18,8 @@ public class BuddyController : MainController
 
     private bool hasArrived = false;
 
+    private float healthTimer = 0.0f;
+
     private Vector3 traveledLocation = new Vector3(0f, 0f, 0f);
     private Vector3 attackLocation = new Vector3(0f, 0f, 0f);
 
@@ -97,6 +99,15 @@ public class BuddyController : MainController
         {
             buddyState = BuddyState.Attackable;
             Debug.Log("Buddy is now attacking");
+        }
+        if (currentHealth < maxHealth && healthTimer <= 0)
+        {
+            currentHealth++;
+            healthTimer = 0.1f;
+        }
+        else if (healthTimer > 0)
+        {
+            healthTimer -= Time.deltaTime;
         }
     }
 

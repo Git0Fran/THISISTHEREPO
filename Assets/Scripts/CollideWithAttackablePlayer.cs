@@ -19,10 +19,11 @@ public class CollideWithAttackablePlayer : MonoBehaviour
 
     private void OnTriggerStay2D(Collider2D collision)
     {
-        MainController targetLookingAt = collision.gameObject.GetComponentInParent<MainController>();
+        MainController targetLookingAt = collision.GetComponentInParent<MainController>();
         if (currentTarget == null)
         {
-            BuddyController bc = collision.gameObject.GetComponentInParent<BuddyController>();
+            BuddyController bc = collision.GetComponentInParent<BuddyController>();
+            Debug.Log(bc);
             if (bc)
             {
                 Debug.Log(bc.buddyState);
