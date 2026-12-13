@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 9bad188b289803d4c85b42d4f713615f
+guid: 104d77f50e7dc94439ee741d6a5b85ed
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 4196986527551862683
-    second: attack_Side_0000_0
+      213: 5300487834083726017
+    second: attack_Side_0002_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -37,7 +37,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -46,12 +46,12 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 2
+  spriteMode: 1
   spriteExtrude: 1
-  spriteMeshType: 1
+  spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 32
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -77,7 +77,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -102,23 +102,23 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: attack_Side_0000_0
+      name: attack_Side_0002_0
       rect:
         serializedVersion: 2
-        x: 133
-        y: 32
-        width: 29
-        height: 61
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 115
+        y: 31
+        width: 50
+        height: 66
+      alignment: 9
+      pivot: {x: 0.7, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: b9734dd9201be3a30800000000000000
-      internalID: 4196986527551862683
+      spriteID: 1c217d61a9d1f8940800000000000000
+      internalID: 5300487834083726017
       vertices: []
       indices: 
       edges: []
@@ -127,7 +127,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: e6f6f0da73250534d92ea68a1550b6b0
     internalID: 0
     vertices: []
     indices: 
@@ -137,7 +137,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      attack_Side_0000_0: 4196986527551862683
+      attack_Side_0002_0: 5300487834083726017
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

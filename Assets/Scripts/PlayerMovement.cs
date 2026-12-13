@@ -125,6 +125,7 @@ public class PlayerMovement_S : MainController
         if (!canFire && attackTimer <= 0)
         {
             canFire = true;
+            animator.SetBool("IsAttacking", false);
         }
 
         if (!canMove)
@@ -268,6 +269,7 @@ public class PlayerMovement_S : MainController
             // set can fire to false and wait the attack timer
             canFire = !canFire;
             attackTimer = .5f;
+            animator.SetBool("IsAttacking", true);
             // play animation here
             if (inRange) 
             {

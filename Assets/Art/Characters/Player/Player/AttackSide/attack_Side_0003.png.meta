@@ -1,13 +1,10 @@
 fileFormatVersion: 2
-guid: 0f7c815ce78aec9439853fdb6f824703
+guid: 64be6bf420873844389b64de41d0ebca
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 2899389697846066938
-    second: attack_Side_0008_0
-  - first:
-      213: 132595983785832911
-    second: attack_Side_0008_1
+      213: 1357218315051080805
+    second: attack_Side_0003_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -40,7 +37,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -49,12 +46,12 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 2
+  spriteMode: 1
   spriteExtrude: 1
-  spriteMeshType: 1
+  spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 32
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -80,7 +77,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -105,45 +102,23 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: attack_Side_0008_0
+      name: attack_Side_0003_0
       rect:
         serializedVersion: 2
-        x: 99
-        y: 39
-        width: 9
-        height: 10
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 94
+        y: 31
+        width: 71
+        height: 58
+      alignment: 9
+      pivot: {x: 0.8, y: 0.6}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: afeba8d8193bc3820800000000000000
-      internalID: 2899389697846066938
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: attack_Side_0008_1
-      rect:
-        serializedVersion: 2
-        x: 112
-        y: 33
-        width: 57
-        height: 55
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: fc1b230485317d100800000000000000
-      internalID: 132595983785832911
+      spriteID: 56c164fdddec5d210800000000000000
+      internalID: 1357218315051080805
       vertices: []
       indices: 
       edges: []
@@ -152,7 +127,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 154c37081522135439eefadb672d835a
     internalID: 0
     vertices: []
     indices: 
@@ -162,8 +137,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      attack_Side_0008_0: 2899389697846066938
-      attack_Side_0008_1: 132595983785832911
+      attack_Side_0003_0: 1357218315051080805
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
